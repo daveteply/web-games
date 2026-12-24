@@ -4,8 +4,7 @@ import { of } from 'rxjs';
 import { vi } from 'vitest';
 
 import { GameMenu } from './game-menu';
-import { InstallPwaDialog } from '../dialogs/components/install-pwa/install-pwa';
-import { UserSettings } from '../dialogs/components/user-settings/user-settings';
+import { InstallPwaDialog, UserSettings } from '@web-games/ui';
 import { About } from '../about/about';
 import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@web-games/shared';
 

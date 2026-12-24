@@ -41,11 +41,12 @@ webgl-v1/
 │
 ├── libs/
 │   ├── engine/                  # Pure TS Game Engine, Match & Gravity Solvers, Rules
-│   ├── shared/                  # PRNG, Storage, Analytics, Haptics, Feature Flags
-│   ├── audio/                   # Web Audio API Synth, Soundscapes, Gain Nodes
-│   ├── state/                   # Angular Signals GameStateStore & State Machine
+│   ├── shared/                  # Renderer-Agnostic Emoji, Color Schemes, Audio Engine, Storage, Analytics, Haptics
+│   ├── shared-ui/               # Cross-Game Shell UI Components, Settings, PWA Install, High Scores, Styles
+│   ├── audio/                   # Rikkle Web Audio Soundscape Adapter
+│   ├── state/                   # Angular Signals GameStateStore, SaveGame & Feature Flags
 │   ├── graphics/                # Three.js 3D WebGL Rendering, Shaders, Particles
-│   └── ui/                      # Glassmorphic UI Components, Dialogs, HUD Controls
+│   └── ui/                      # Rikkle Gameplay HUD, Dialogs & Controls
 ```
 
 ### Domain Documentation
@@ -53,7 +54,8 @@ webgl-v1/
 For detailed architectural and API documentation for each domain, explore their respective guides:
 
 - 🎲 [**@rikkle/engine**](libs/engine/README.md): Pure TypeScript match-finding, gravity resolution, and rules engine (zero framework dependencies).
-- 🛠️ [**@web-games/shared**](libs/shared/README.md): Deterministic PRNG (Mulberry32), i18n language service, persistent storage, telemetry, feature flags, and device sensor integrations.
+- 🛠️ [**@web-games/shared**](libs/shared/README.md): Renderer-agnostic emoji profiling, color schemes, Web Audio engine, deterministic PRNG, i18n language service, prefix-isolated storage, telemetry, and generic save/share utilities.
+- 🧩 [**@web-games/ui**](libs/shared-ui/README.md): Cross-game shell UI (`InstallPwaDialog`, `UserSettings`, `HighScores`, `ProgressBar`, `TextZoom`) and shared design tokens.
 - 🎵 [**@rikkle/audio**](libs/audio/README.md): Native Web Audio API soundscape, tone generator, pitch escalations, and volume controls.
 - ⚡ [**@rikkle/state**](libs/state/README.md): Angular Signals reactive store managing score, progression, and game state transitions.
 - 🎨 [**@rikkle/graphics**](libs/graphics/README.md): Three.js WebGL scene, lighting model, post-processing shaders, victory card sharing, and procedural canvas textures.

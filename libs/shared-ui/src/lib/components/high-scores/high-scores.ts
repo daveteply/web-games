@@ -4,7 +4,7 @@ import { HighScore, HighScoreManagerService, LanguageService } from '@web-games/
 import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
-  selector: 'wgl-high-scores',
+  selector: 'wg-high-scores',
   imports: [CommonModule, TranslocoPipe],
   templateUrl: './high-scores.html',
   styleUrl: './high-scores.scss',

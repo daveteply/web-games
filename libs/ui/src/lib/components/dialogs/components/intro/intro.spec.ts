@@ -4,7 +4,7 @@ import { of } from 'rxjs';
 import { vi } from 'vitest';
 
 import { Intro } from './intro';
-import { UserSettings } from '../user-settings/user-settings';
+import { UserSettings } from '@web-games/ui';
 import { SaveGameService } from '@rikkle/state';
 import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@web-games/shared';
 

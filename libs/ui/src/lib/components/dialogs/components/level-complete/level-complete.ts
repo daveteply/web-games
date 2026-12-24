@@ -21,14 +21,11 @@ import { mainTweenGroup } from '@rikkle/graphics';
 
 import { AudioManagerService, AudioType } from '@rikkle/audio';
 import { ScoringManagerService, ShareManagerService, TextureManagerService } from '@rikkle/graphics';
-import { DialogNotifyService } from '../../services/dialog-notify';
+import { DialogNotifyService, ProgressBar, TextZoom, UserSettings } from '@web-games/ui';
 import { DialogAnimationService } from '../../services/dialog-animation';
 import { AnalyticsEventType, AnalyticsManagerService } from '@web-games/shared';
-import { UserSettings } from '../user-settings/user-settings';
 
 import { LEVEL_COMPLETE_HEADING_KEYS, LevelStats } from '@rikkle/engine';
-import { TextZoom } from '../../../text-zoom/text-zoom';
-import { ProgressBar } from '../../../progress-bar/progress-bar';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 interface LevelDialogData {

@@ -1,26 +1,28 @@
 <div id="install-pwa-dialog" class="glass-dialog">
-  <div mat-dialog-title class="dialog-header text-center">
-    <span class="title">{{ 'PWA.TITLE' | transloco }}</span>
-  </div>
+  <h1 mat-dialog-title class="dialog-header text-center">
+    <span class="title">{{ 'PWA.TITLE' | transloco: { appName: appShell.appName } }}</span>
+  </h1>
 
   <div mat-dialog-content class="content text-center">
-    <div class="app-icon-preview">
-      <img src="icons/android/launchericon-192x192.png" alt="Rikkle Icon" class="pwa-icon" />
-    </div>
+    @if (appShell.appIconUrl) {
+      <div class="app-icon-preview">
+        <img [src]="appShell.appIconUrl" [alt]="appShell.appName + ' Icon'" class="pwa-icon" />
+      </div>
+    }
 
     @if (pwaInstallService.isStandalone()) {
       <div class="status-msg success">
         <mat-icon class="status-icon">check_circle</mat-icon>
-        <p>{{ 'PWA.INSTALLED_MSG' | transloco }}</p>
-        <p class="sub-text">{{ 'PWA.INSTALLED_SUB' | transloco }}</p>
+        <p>{{ 'PWA.INSTALLED_MSG' | transloco: { appName: appShell.appName } }}</p>
+        <p class="sub-text">{{ 'PWA.INSTALLED_SUB' | transloco: { appName: appShell.appName } }}</p>
       </div>
     } @else if (pwaInstallService.canInstall()) {
       <p class="desc">
-        {{ 'PWA.BENEFITS_DESC' | transloco }}
+        {{ 'PWA.BENEFITS_DESC' | transloco: { appName: appShell.appName } }}
       </p>
     } @else if (pwaInstallService.isIOS()) {
       <div class="ios-instructions">
-        <p class="desc">{{ 'PWA.IOS_TITLE' | transloco }}</p>
+        <p class="desc">{{ 'PWA.IOS_TITLE' | transloco: { appName: appShell.appName } }}</p>
         <ol class="steps">
           <li>{{ 'PWA.IOS_STEP_1' | transloco }} <mat-icon class="inline-icon">ios_share</mat-icon></li>
           <li>{{ 'PWA.IOS_STEP_2' | transloco }} <mat-icon class="inline-icon">add_box</mat-icon></li>
@@ -30,11 +32,11 @@
     } @else {
       <div class="generic-instructions">
         <p class="desc">
-          {{ 'PWA.GENERIC_DESC' | transloco }}
+          {{ 'PWA.GENERIC_DESC' | transloco: { appName: appShell.appName } }}
         </p>
         <div class="hint-box">
           <mat-icon class="inline-icon">info</mat-icon>
-          <span>{{ 'PWA.GENERIC_HINT' | transloco }}</span>
+          <span>{{ 'PWA.GENERIC_HINT' | transloco: { appName: appShell.appName } }}</span>
         </div>
       </div>
     }

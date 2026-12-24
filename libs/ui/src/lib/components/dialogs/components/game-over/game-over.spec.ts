@@ -3,7 +3,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { vi } from 'vitest';
 
 import { GameOver } from './game-over';
-import { UserSettings } from '../user-settings/user-settings';
+import { UserSettings } from '@web-games/ui';
 import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@web-games/shared';
 
 describe('GameOver', () => {

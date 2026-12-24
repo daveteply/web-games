@@ -8,8 +8,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { AnalyticsEventType, AnalyticsManagerService } from '@web-games/shared';
 import { ShareManagerService } from '@rikkle/graphics';
 import { PwaInstallService } from '@web-games/shared';
-import { UserSettings } from '../dialogs/components/user-settings/user-settings';
-import { InstallPwaDialog } from '../dialogs/components/install-pwa/install-pwa';
+import { InstallPwaDialog, UserSettings } from '@web-games/ui';
 import { About } from '../about/about';
 import { APP_VERSION } from '@web-games/shared';
 

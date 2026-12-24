@@ -8,19 +8,19 @@ import { MatSliderModule } from '@angular/material/slider';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatTabsModule } from '@angular/material/tabs';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { AudioManagerService, AudioType } from '@rikkle/audio';
 import {
   AnalyticsEventType,
   AnalyticsManagerService,
+  AudioEngineService,
   HapticsManagerService,
   HighScoreManagerService,
   LanguageService,
   StorageService,
 } from '@web-games/shared';
-import { HintsManagerService } from '@rikkle/graphics';
+import { APP_SHELL_CONFIG, USER_SETTINGS_HOOKS } from '../../config/app-shell.config';
 
 @Component({
-  selector: 'wgl-user-settings',
+  selector: 'wg-user-settings',
   imports: [
     CommonModule,
     MatDialogModule,
@@ -37,16 +37,17 @@ import { HintsManagerService } from '@rikkle/graphics';
 })
 export class UserSettings implements OnDestroy {
   public languageService = inject(LanguageService);
-  private audioManager = inject(AudioManagerService);
+  public appShell = inject(APP_SHELL_CONFIG);
+  private audioEngine = inject(AudioEngineService);
   private highScoreManager = inject(HighScoreManagerService);
   private storageService = inject(StorageService);
   private hapticsManager = inject(HapticsManagerService);
   private analyticsManager = inject(AnalyticsManagerService);
-  private hintsManager = inject(HintsManagerService);
+  private hooks = inject(USER_SETTINGS_HOOKS);
   private dialogRef = inject(MatDialogRef<UserSettings>);
 
-  gameVolume = signal<number>(Math.round(this.audioManager.GetGameVolume() * 100));
-  musicVolume = signal<number>(Math.round(this.audioManager.GetMusicVolume() * 100));
+  gameVolume = signal<number>(Math.round(this.audioEngine.getSfxVolume() * 100));
+  musicVolume = signal<number>(Math.round(this.audioEngine.getMusicVolume() * 100));
   scoresCleared = signal<boolean>(false);
   confirmClear = signal<boolean>(false);
   confirmFactoryReset = signal<boolean>(false);
@@ -61,6 +62,7 @@ export class UserSettings implements OnDestroy {
   musicIcon = computed(() => (this.musicVolume() === 0 ? 'music_off' : 'music_note'));
   isHapticsAvailable = computed(() => this.hapticsManager.isAvailable);
   hapticsEnabled = computed(() => this.hapticsManager.hapticsEnabled);
+  hasTutorialControls = computed(() => Boolean(this.hooks.onResetTutorials || this.hooks.onSkipTutorials));
 
   onSelectLanguage(code: string): void {
     this.languageService.setLanguage(code);
@@ -76,15 +78,15 @@ export class UserSettings implements OnDestroy {
     const input = event.target as HTMLInputElement;
     const val = Number(input.value);
     this.gameVolume.set(val);
-    this.audioManager.SetGameVolume(val / 100);
+    this.audioEngine.setSfxVolume(val / 100);
   }
 
   onGameVolumeChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     const val = Number(input.value);
     this.gameVolume.set(val);
-    this.audioManager.SetGameVolume(val / 100);
-    this.audioManager.PlayAudio(AudioType.LEVEL_STAT);
+    this.audioEngine.setSfxVolume(val / 100);
+    this.hooks.onSfxPreview?.();
     this.analyticsManager.Log(AnalyticsEventType.SettingsGameVolumeChanged, { volume: val });
   }
 
@@ -92,24 +94,26 @@ export class UserSettings implements OnDestroy {
     const input = event.target as HTMLInputElement;
     const val = Number(input.value);
     this.musicVolume.set(val);
-    this.audioManager.SetMusicVolume(val / 100);
+    this.audioEngine.setMusicVolume(val / 100);
   }
 
   onMusicVolumeChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     const val = Number(input.value);
     this.musicVolume.set(val);
-    this.audioManager.SetMusicVolume(val / 100);
+    this.audioEngine.setMusicVolume(val / 100);
 
     if (this.musicPreviewTimeout) {
       clearTimeout(this.musicPreviewTimeout);
     }
-    this.audioManager.StopAudio(AudioType.LEVEL_END_7);
-    this.audioManager.PlayAudio(AudioType.LEVEL_END_7, false, false, 2.0);
+    this.hooks.onStopMusicPreview?.();
+    this.hooks.onMusicPreview?.();
 
-    this.musicPreviewTimeout = setTimeout(() => {
-      this.audioManager.StopAudio(AudioType.LEVEL_END_7);
-    }, 2500);
+    if (this.hooks.onStopMusicPreview) {
+      this.musicPreviewTimeout = setTimeout(() => {
+        this.hooks.onStopMusicPreview?.();
+      }, 2500);
+    }
 
     this.analyticsManager.Log(AnalyticsEventType.SettingsMusicVolumeChanged, { volume: val });
   }
@@ -152,13 +156,13 @@ export class UserSettings implements OnDestroy {
   }
 
   onResetTutorialHints(): void {
-    this.hintsManager.ResetAllTutorials();
+    this.hooks.onResetTutorials?.();
     this.hintsReset.set(true);
     this.hintsSkipped.set(false);
   }
 
   onSkipTutorialHints(): void {
-    this.hintsManager.SkipAllTutorials();
+    this.hooks.onSkipTutorials?.();
     this.hintsSkipped.set(true);
     this.hintsReset.set(false);
   }
@@ -171,6 +175,6 @@ export class UserSettings implements OnDestroy {
     if (this.musicPreviewTimeout) {
       clearTimeout(this.musicPreviewTimeout);
     }
-    this.audioManager.StopAudio(AudioType.LEVEL_END_7);
+    this.hooks.onStopMusicPreview?.();
   }
 }

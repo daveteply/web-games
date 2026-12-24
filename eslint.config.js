@@ -54,7 +54,14 @@ module.exports = defineConfig([
             },
             {
               sourceTag: 'type:ui',
-              onlyDependOnLibsWithTags: ['type:graphics', 'type:state', 'type:audio', 'type:engine', 'type:util'],
+              onlyDependOnLibsWithTags: [
+                'type:ui',
+                'type:graphics',
+                'type:state',
+                'type:audio',
+                'type:engine',
+                'type:util',
+              ],
             },
             {
               sourceTag: 'type:graphics',
@@ -92,6 +99,27 @@ module.exports = defineConfig([
         {
           type: 'element',
           prefix: 'wgl',
+          style: 'kebab-case',
+        },
+      ],
+    },
+  },
+  {
+    files: ['libs/shared-ui/**/*.ts'],
+    rules: {
+      '@angular-eslint/directive-selector': [
+        'error',
+        {
+          type: 'attribute',
+          prefix: 'wg',
+          style: 'camelCase',
+        },
+      ],
+      '@angular-eslint/component-selector': [
+        'error',
+        {
+          type: 'element',
+          prefix: 'wg',
           style: 'kebab-case',
         },
       ],

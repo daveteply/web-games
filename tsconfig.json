@@ -25,6 +25,12 @@
       "path": "./libs/shared/tsconfig.spec.json"
     },
     {
+      "path": "./libs/shared-ui/tsconfig.lib.json"
+    },
+    {
+      "path": "./libs/shared-ui/tsconfig.spec.json"
+    },
+    {
       "path": "./libs/audio/tsconfig.lib.json"
     },
     {

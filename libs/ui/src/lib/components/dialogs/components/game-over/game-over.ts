@@ -12,9 +12,7 @@ import { GAME_OVER_EMOJI } from '@rikkle/engine';
 import { GameOverData } from './game-over-type';
 import { TextureManagerService } from '@rikkle/graphics';
 import { AnalyticsEventType, AnalyticsManagerService } from '@web-games/shared';
-import { UserSettings } from '../user-settings/user-settings';
-import { HighScores } from '../../../high-scores/high-scores';
-import { ProgressBar } from '../../../progress-bar/progress-bar';
+import { HighScores, ProgressBar, UserSettings } from '@web-games/ui';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({

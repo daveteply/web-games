@@ -17,6 +17,7 @@
     "paths": {
       "@rikkle/engine": ["./libs/engine/src/index.ts"],
       "@web-games/shared": ["./libs/shared/src/index.ts"],
+      "@web-games/ui": ["./libs/shared-ui/src/index.ts"],
       "@rikkle/audio": ["./libs/audio/src/index.ts"],
       "@rikkle/state": ["./libs/state/src/index.ts"],
       "@rikkle/graphics": ["./libs/graphics/src/index.ts"],

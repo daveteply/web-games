@@ -1,8 +1,10 @@
-import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, inject, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideTransloco } from '@jsverse/transloco';
+import { AudioManagerService, AudioType } from '@rikkle/audio';
 import { STORAGE_HIGH_SCORES, STORAGE_SETTINGS_GAME_VOLUME, STORAGE_SETTINGS_MUSIC_VOLUME } from '@rikkle/engine';
+import { HintsManagerService } from '@rikkle/graphics';
 import {
   DEFAULT_LANGUAGE,
   STORAGE_KEY_LANGUAGE,
@@ -15,6 +17,7 @@ import {
   provideLanguage,
   provideStorage,
 } from '@web-games/shared';
+import { provideAppShell, provideUserSettingsHooks } from '@web-games/ui';
 
 import { routes } from './app.routes';
 import { TranslocoHttpLoader } from './transloco-loader';
@@ -47,6 +50,21 @@ export const appConfig: ApplicationConfig = {
       supportedLanguages: RIKKLE_SUPPORTED_LANGUAGES,
       defaultLanguage: DEFAULT_LANGUAGE,
       storageKey: STORAGE_KEY_LANGUAGE,
+    }),
+    provideAppShell({
+      appName: 'Rikkle',
+      appIconUrl: 'icons/android/launchericon-192x192.png',
+    }),
+    provideUserSettingsHooks(() => {
+      const audioManager = inject(AudioManagerService);
+      const hintsManager = inject(HintsManagerService);
+      return {
+        onSfxPreview: () => audioManager.PlayAudio(AudioType.LEVEL_STAT),
+        onMusicPreview: () => audioManager.PlayAudio(AudioType.LEVEL_END_7, false, false, 2.0),
+        onStopMusicPreview: () => audioManager.StopAudio(AudioType.LEVEL_END_7),
+        onResetTutorials: () => hintsManager.ResetAllTutorials(),
+        onSkipTutorials: () => hintsManager.SkipAllTutorials(),
+      };
     }),
     provideTransloco({
       config: {

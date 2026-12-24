@@ -1,4 +1,4 @@
-@use '../../styles/style-values' as *;
+@use 'style-values' as *;
 
 @mixin fader {
   opacity: 0;
