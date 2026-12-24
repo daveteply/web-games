@@ -1,8 +1,8 @@
 <div id="user-settings" class="glass-dialog" [attr.inert]="isLocked() ? '' : null">
-  <h2 class="dialog-title text-center">
+  <h1 class="dialog-title text-center">
     <mat-icon class="title-icon">settings</mat-icon>
     {{ 'SETTINGS.TITLE' | transloco }}
-  </h2>
+  </h1>
 
   <div mat-dialog-content class="content-body">
     <mat-tab-group class="settings-tabs" dynamicHeight animationDuration="200ms">
@@ -48,6 +48,7 @@
               <mat-slider min="0" max="100" step="1" class="volume-slider">
                 <input
                   matSliderThumb
+                  [attr.aria-label]="'SETTINGS.GAME_VOLUME' | transloco"
                   [value]="gameVolume()"
                   (input)="onGameVolumeInput($event)"
                   (change)="onGameVolumeChange($event)"
@@ -67,6 +68,7 @@
               <mat-slider min="0" max="100" step="1" class="volume-slider">
                 <input
                   matSliderThumb
+                  [attr.aria-label]="'SETTINGS.MUSIC_VOLUME' | transloco"
                   [value]="musicVolume()"
                   (input)="onMusicVolumeInput($event)"
                   (change)="onMusicVolumeChange($event)"
@@ -106,25 +108,27 @@
           </div>
         </ng-template>
         <div class="tab-content">
-          <!-- Tutorial Hints -->
-          <div class="setting-row reset-row first-reset">
-            <div class="setting-header">
-              <span class="setting-label">
-                <span class="emoji-icon">💡</span>
-                <span>{{ 'SETTINGS.TUTORIAL_TITLE' | transloco }}</span>
-              </span>
+          <!-- Tutorial Hints (shown when game provides tutorial hooks) -->
+          @if (hasTutorialControls()) {
+            <div class="setting-row reset-row first-reset">
+              <div class="setting-header">
+                <span class="setting-label">
+                  <span class="emoji-icon">💡</span>
+                  <span>{{ 'SETTINGS.TUTORIAL_TITLE' | transloco }}</span>
+                </span>
+              </div>
+              <div class="action-container button-group">
+                <button mat-stroked-button color="primary" (click)="onResetTutorialHints()" [disabled]="hintsReset()">
+                  <mat-icon>refresh</mat-icon>
+                  <span>{{ (hintsReset() ? 'SETTINGS.HINTS_RESET' : 'SETTINGS.RESET_HINTS') | transloco }}</span>
+                </button>
+                <button mat-stroked-button (click)="onSkipTutorialHints()" [disabled]="hintsSkipped()">
+                  <mat-icon>fast_forward</mat-icon>
+                  <span>{{ (hintsSkipped() ? 'SETTINGS.HINTS_SKIPPED' : 'SETTINGS.SKIP_ALL_HINTS') | transloco }}</span>
+                </button>
+              </div>
             </div>
-            <div class="action-container button-group">
-              <button mat-stroked-button color="primary" (click)="onResetTutorialHints()" [disabled]="hintsReset()">
-                <mat-icon>refresh</mat-icon>
-                <span>{{ (hintsReset() ? 'SETTINGS.HINTS_RESET' : 'SETTINGS.RESET_HINTS') | transloco }}</span>
-              </button>
-              <button mat-stroked-button (click)="onSkipTutorialHints()" [disabled]="hintsSkipped()">
-                <mat-icon>fast_forward</mat-icon>
-                <span>{{ (hintsSkipped() ? 'SETTINGS.HINTS_SKIPPED' : 'SETTINGS.SKIP_ALL_HINTS') | transloco }}</span>
-              </button>
-            </div>
-          </div>
+          }
 
           <!-- High Scores Reset -->
           <div class="setting-row reset-row">
@@ -171,7 +175,7 @@
               <div class="action-container">
                 <button mat-stroked-button color="warn" (click)="onPromptFactoryReset()">
                   <mat-icon>local_fire_department</mat-icon>
-                  <span>{{ 'SETTINGS.NUKE_BUTTON' | transloco }}</span>
+                  <span>{{ 'SETTINGS.NUKE_BUTTON' | transloco: { appName: appShell.appName } }}</span>
                 </button>
               </div>
             }
@@ -190,7 +194,7 @@
             @if (factoryResetCompleted()) {
               <div class="reset-success-message">
                 <mat-icon class="spin-icon">refresh</mat-icon>
-                <span>{{ 'SETTINGS.NUKE_SUCCESS' | transloco }}</span>
+                <span>{{ 'SETTINGS.NUKE_SUCCESS' | transloco: { appName: appShell.appName } }}</span>
               </div>
             }
           </div>

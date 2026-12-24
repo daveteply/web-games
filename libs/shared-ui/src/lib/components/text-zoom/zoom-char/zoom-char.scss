@@ -1,0 +1,22 @@
+@keyframes wg-zoom-char-in {
+  from {
+    transform: scale(10);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+div {
+  display: inline-block;
+  animation: wg-zoom-char-in 200ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  div {
+    animation: none;
+  }
+}

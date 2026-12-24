@@ -21,7 +21,7 @@
     "NUKE_BUTTON": "Tout effacer ! 💥",
     "NUKE_PROMPT": "💥 Êtes-vous sûr ? Cela effacera toutes les données locales, scores, parties et réglages !",
     "NUKE_CONFIRM": "Oui, tout effacer !",
-    "NUKE_SUCCESS": "Rikkle réinitialisé ! Rechargement du jeu...",
+    "NUKE_SUCCESS": "{{ appName }} réinitialisé ! Rechargement du jeu...",
     "CANCEL": "Annuler",
     "CLEAR": "Effacer",
     "CLOSE": "Fermer"
@@ -62,16 +62,16 @@
     "DISMISS": "Fermer"
   },
   "PWA": {
-    "TITLE": "Ajouter Rikkle à l'écran d'accueil",
-    "INSTALLED_MSG": "Rikkle est installé sur votre appareil !",
-    "INSTALLED_SUB": "Vous pouvez lancer Rikkle directement depuis votre écran d'accueil ou votre bureau.",
-    "BENEFITS_DESC": "Installez Rikkle pour jouer hors ligne à tout moment et profiter du plein écran !",
-    "IOS_TITLE": "Pour ajouter Rikkle sur iPhone ou iPad :",
+    "TITLE": "Ajouter {{ appName }} à l'écran d'accueil",
+    "INSTALLED_MSG": "{{ appName }} est installé sur votre appareil !",
+    "INSTALLED_SUB": "Vous pouvez lancer {{ appName }} directement depuis votre écran d'accueil ou votre bureau.",
+    "BENEFITS_DESC": "Installez {{ appName }} pour jouer hors ligne à tout moment et profiter du plein écran !",
+    "IOS_TITLE": "Pour ajouter {{ appName }} sur iPhone ou iPad :",
     "IOS_STEP_1": "Appuyez sur le bouton Partager dans Safari",
     "IOS_STEP_2": "Faites défiler et appuyez sur Sur l'écran d'accueil",
     "IOS_STEP_3": "Appuyez sur Ajouter en haut à droite",
-    "GENERIC_DESC": "Installez Rikkle pour jouer hors ligne et profiter d'une expérience immersive !",
-    "GENERIC_HINT": "Ouvrez le menu du navigateur et sélectionnez Installer Rikkle ou Ajouter à l'écran d'accueil.",
+    "GENERIC_DESC": "Installez {{ appName }} pour jouer hors ligne et profiter d'une expérience immersive !",
+    "GENERIC_HINT": "Ouvrez le menu du navigateur et sélectionnez Installer {{ appName }} ou Ajouter à l'écran d'accueil.",
     "INSTALL_NOW": "Installer maintenant",
     "DONE": "Terminé",
     "CLOSE": "Fermer"

@@ -19,7 +19,7 @@ import { SceneManagerService } from '@rikkle/graphics';
 import { ScoringManagerService } from '@rikkle/graphics';
 import { ShareManagerService } from '@rikkle/graphics';
 import { TextureManagerService } from '@rikkle/graphics';
-import { TextZoom } from '../text-zoom/text-zoom';
+import { TextZoom } from '@web-games/ui';
 import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@web-games/shared';
 import { HintsManagerService, TutorialType } from '@rikkle/graphics';
 import { GameContainer } from './game-container';

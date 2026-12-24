@@ -14,33 +14,29 @@
   <mat-dialog-content class="content">
     <div class="level-info-line" [class.show]="fastMatchBonusTotal()">
       <span>{{ 'LEVEL_COMPLETE.SPEED_BONUS' | transloco }}</span>
-      <wgl-text-zoom [text]="fastMatchBonusTotal()"></wgl-text-zoom>
+      <wg-text-zoom [text]="fastMatchBonusTotal()"></wg-text-zoom>
     </div>
     <div class="level-info-line" [class.show]="fastestMatchTime()">
       <span>{{ 'LEVEL_COMPLETE.FASTEST_MATCH' | transloco }}</span>
-      <wgl-text-zoom [text]="fastestMatchTime()"></wgl-text-zoom>
+      <wg-text-zoom [text]="fastestMatchTime()"></wg-text-zoom>
     </div>
     <div class="level-info-line bad" [class.show]="moveCount()">
       <span>{{ 'LEVEL_COMPLETE.MOVES_USED' | transloco }}</span>
-      <wgl-text-zoom [text]="moveCount()"></wgl-text-zoom>
+      <wg-text-zoom [text]="moveCount()"></wg-text-zoom>
     </div>
     <div class="level-info-line good" [class.show]="moveCountEarned()">
       <span>{{ 'LEVEL_COMPLETE.MOVES_EARNED' | transloco }}</span>
-      <wgl-text-zoom [text]="moveCountEarned()"></wgl-text-zoom>
+      <wg-text-zoom [text]="moveCountEarned()"></wg-text-zoom>
     </div>
     <div class="level-info-line" [class.show]="pieceCount()">
       <span>{{ 'LEVEL_COMPLETE.PIECES' | transloco }}</span>
-      <wgl-text-zoom [text]="pieceCount()"></wgl-text-zoom>
+      <wg-text-zoom [text]="pieceCount()"></wg-text-zoom>
     </div>
     <div class="level-info-line perfect" [class.show]="perfectMatchBonus()">
       <span>{{ 'LEVEL_COMPLETE.PERFECT_MATCH' | transloco }}</span>
-      <wgl-text-zoom [text]="'+' + perfectMatchBonus()"></wgl-text-zoom>
+      <wg-text-zoom [text]="'+' + perfectMatchBonus()"></wg-text-zoom>
     </div>
-    <wgl-progress-bar
-      class="progress"
-      [class.fade-out]="!texturesStillLoading()"
-      [value]="progress()"
-    ></wgl-progress-bar>
+    <wg-progress-bar class="progress" [class.fade-out]="!texturesStillLoading()" [value]="progress()"></wg-progress-bar>
   </mat-dialog-content>
   <mat-dialog-actions align="center" class="actions-row">
     <button

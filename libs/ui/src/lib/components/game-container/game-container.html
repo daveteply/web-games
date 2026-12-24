@@ -11,7 +11,7 @@
 <div class="game-layout">
   <div class="game-scoring" [class.show]="showScoreProgress()">
     <div class="game-logo"></div>
-    <wgl-text-zoom class="game-score" [text]="store.score()"></wgl-text-zoom>
+    <wg-text-zoom class="game-score" [text]="store.score()"></wg-text-zoom>
     <wgl-moves-left class="moves-remaining" [amount]="store.movesRemaining()"></wgl-moves-left>
     <div class="level-info" [style.color]="LevelLabelColor()">
       <span>{{ 'HUD.LEVEL' | transloco }}</span>
@@ -26,7 +26,7 @@
   <div class="game-footer" [class.show]="showScoreProgress()">
     <div class="level-progress">
       <div class="level-progress--percent">{{ store.levelProgress() | number: '1.0-0' }}%</div>
-      <wgl-progress-bar [value]="store.levelProgress()" [remaining]="store.piecesRemaining()"> </wgl-progress-bar>
+      <wg-progress-bar [value]="store.levelProgress()" [remaining]="store.piecesRemaining()"> </wg-progress-bar>
     </div>
     <wgl-game-menu></wgl-game-menu>
   </div>

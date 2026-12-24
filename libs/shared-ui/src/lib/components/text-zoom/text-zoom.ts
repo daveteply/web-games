@@ -3,7 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { ZoomChar } from './zoom-char/zoom-char';
 
 @Component({
-  selector: 'wgl-text-zoom',
+  selector: 'wg-text-zoom',
   providers: [DecimalPipe],
   imports: [ZoomChar],
   templateUrl: './text-zoom.html',

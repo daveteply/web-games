@@ -12,12 +12,8 @@
   <mat-dialog-content>
     <p class="game-over-emoji">{{ gameOverEmoji() }}</p>
     <p class="text-center">{{ 'GAME_OVER.MESSAGE' | transloco }}</p>
-    <wgl-progress-bar
-      class="progress"
-      [class.fade-out]="!texturesStillLoading()"
-      [value]="progress()"
-    ></wgl-progress-bar>
-    <wgl-high-scores></wgl-high-scores>
+    <wg-progress-bar class="progress" [class.fade-out]="!texturesStillLoading()" [value]="progress()"></wg-progress-bar>
+    <wg-high-scores></wg-high-scores>
   </mat-dialog-content>
   <mat-dialog-actions align="center">
     @if (!isLevelOne()) {

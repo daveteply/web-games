@@ -12,9 +12,7 @@ import { ObjectManagerService } from '@rikkle/graphics';
 import { TextureManagerService } from '@rikkle/graphics';
 import { SaveGameService } from '@rikkle/state';
 import { AnalyticsEventType, AnalyticsManagerService } from '@web-games/shared';
-import { UserSettings } from '../user-settings/user-settings';
-import { HighScores } from '../../../high-scores/high-scores';
-import { ProgressBar } from '../../../progress-bar/progress-bar';
+import { HighScores, ProgressBar, UserSettings } from '@web-games/ui';
 import { APP_VERSION } from '@web-games/shared';
 import { TranslocoPipe } from '@jsverse/transloco';
 

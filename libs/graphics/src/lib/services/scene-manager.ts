@@ -1,5 +1,6 @@
 import { Injectable, OnDestroy, inject } from '@angular/core';
 import { Color, MathUtils, PerspectiveCamera, PointLight, Scene, WebGLRenderer } from 'three';
+import { GameRenderer, RendererBackend, RendererStatus } from '@web-games/shared';
 
 import { InteractionManagerService } from './interaction-manager';
 import { ObjectManagerService } from './object-manager';
@@ -9,12 +10,14 @@ import { ShareManagerService } from './share-manager';
 
 import { mainTweenGroup } from './tween-group';
 
-export type WebGLStatus = 'uninitialized' | 'ready' | 'unavailable' | 'error';
+export type WebGLStatus = RendererStatus;
 
 @Injectable({
   providedIn: 'root',
 })
-export class SceneManagerService implements OnDestroy {
+export class SceneManagerService implements GameRenderer, OnDestroy {
+  readonly backend: RendererBackend = 'webgl2';
+
   private objectManager = inject(ObjectManagerService);
   private interactionManager = inject(InteractionManagerService);
   private postProcessingManager = inject(PostProcessingManagerService);
@@ -32,6 +35,10 @@ export class SceneManagerService implements OnDestroy {
   private _animateRequestId!: number;
   private _webglStatus: WebGLStatus = 'uninitialized';
 
+  get status(): RendererStatus {
+    return this._webglStatus;
+  }
+
   get WebGLStatus(): WebGLStatus {
     return this._webglStatus;
   }
@@ -39,6 +46,18 @@ export class SceneManagerService implements OnDestroy {
   constructor() {
     this._scene = new Scene();
     this._scene.background = new Color(0x0f0f0f);
+  }
+
+  public init(canvas: HTMLCanvasElement): void {
+    this.InitScene(canvas);
+  }
+
+  public resize(pixelRatio: number): void {
+    this.UpdateSize(pixelRatio);
+  }
+
+  public dispose(): void {
+    this.ngOnDestroy();
   }
 
   ngOnDestroy(): void {

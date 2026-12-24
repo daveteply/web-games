@@ -10,6 +10,7 @@ export * from './lib/services/language/language.testing';
 export * from './lib/audio';
 export * from './lib/emoji';
 export * from './lib/persistence';
+export * from './lib/rendering';
 export * from './lib/share';
 export * from './lib/theming';
 export * from './lib/utils/prng';

@@ -1,20 +1,33 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { UserSettings } from './user-settings';
 import { MatDialogRef } from '@angular/material/dialog';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { HapticsManagerService } from '@web-games/shared';
-import { AudioType } from '@rikkle/audio';
-import { AudioManagerService } from '@rikkle/audio';
-import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@web-games/shared';
-import { HintsManagerService } from '@rikkle/graphics';
+import {
+  AnalyticsEventType,
+  AnalyticsManagerService,
+  AudioEngineService,
+  HapticsManagerService,
+  provideTranslocoTesting,
+} from '@web-games/shared';
+import { provideAppShell, provideUserSettingsHooks, UserSettingsHooks } from '../../config/app-shell.config';
+import { UserSettings } from './user-settings';
 
 describe('UserSettings', () => {
   let component: UserSettings;
   let fixture: ComponentFixture<UserSettings>;
   let hapticsManager: HapticsManagerService;
   let analyticsManager: AnalyticsManagerService;
+  let audioEngine: AudioEngineService;
+  let mockHooks: Required<UserSettingsHooks>;
 
   beforeEach(async () => {
+    mockHooks = {
+      onSfxPreview: vi.fn(),
+      onMusicPreview: vi.fn(),
+      onStopMusicPreview: vi.fn(),
+      onResetTutorials: vi.fn(),
+      onSkipTutorials: vi.fn(),
+    };
+
     await TestBed.configureTestingModule({
       imports: [UserSettings],
       providers: [
@@ -22,12 +35,15 @@ describe('UserSettings', () => {
           provide: MatDialogRef,
           useValue: { close: vi.fn() },
         },
+        provideAppShell({ appName: 'Rikkle' }),
+        provideUserSettingsHooks(mockHooks),
         provideTranslocoTesting(),
       ],
     }).compileComponents();
 
     analyticsManager = TestBed.inject(AnalyticsManagerService);
     vi.spyOn(analyticsManager, 'Log');
+    audioEngine = TestBed.inject(AudioEngineService);
 
     fixture = TestBed.createComponent(UserSettings);
     component = fixture.componentInstance;
@@ -37,6 +53,23 @@ describe('UserSettings', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    expect(component.hasTutorialControls()).toBe(true);
+  });
+
+  it('should hide tutorial controls when no tutorial hooks are provided', async () => {
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [UserSettings],
+      providers: [
+        { provide: MatDialogRef, useValue: { close: vi.fn() } },
+        provideAppShell({ appName: 'Game2' }),
+        provideTranslocoTesting(),
+      ],
+    }).compileComponents();
+
+    const f = TestBed.createComponent(UserSettings);
+    f.detectChanges();
+    expect(f.componentInstance.hasTutorialControls()).toBe(false);
   });
 
   it('should toggle haptics setting via hapticsManager and log SettingsHapticsChanged', () => {
@@ -59,59 +92,50 @@ describe('UserSettings', () => {
     expect(component.isHapticsAvailable()).toBe(false);
   });
 
-  it('should update game volume on input without playing audio', () => {
-    const audioManager = TestBed.inject(AudioManagerService);
-    const setGameVolumeSpy = vi.spyOn(audioManager, 'SetGameVolume');
-    const playAudioSpy = vi.spyOn(audioManager, 'PlayAudio');
+  it('should update game volume on input without playing preview', () => {
+    const setSfxVolumeSpy = vi.spyOn(audioEngine, 'setSfxVolume');
 
     const fakeEvent = { target: { value: '75' } } as unknown as Event;
     component.onGameVolumeInput(fakeEvent);
 
     expect(component.gameVolume()).toBe(75);
-    expect(setGameVolumeSpy).toHaveBeenCalledWith(0.75);
-    expect(playAudioSpy).not.toHaveBeenCalled();
+    expect(setSfxVolumeSpy).toHaveBeenCalledWith(0.75);
+    expect(mockHooks.onSfxPreview).not.toHaveBeenCalled();
   });
 
-  it('should play AudioType.LEVEL_STAT and log SettingsGameVolumeChanged when game volume changes', () => {
-    const audioManager = TestBed.inject(AudioManagerService);
-    const setGameVolumeSpy = vi.spyOn(audioManager, 'SetGameVolume');
-    const playAudioSpy = vi.spyOn(audioManager, 'PlayAudio');
+  it('should invoke sfx preview hook and log SettingsGameVolumeChanged when game volume changes', () => {
+    const setSfxVolumeSpy = vi.spyOn(audioEngine, 'setSfxVolume');
 
     const fakeEvent = { target: { value: '80' } } as unknown as Event;
     component.onGameVolumeChange(fakeEvent);
 
     expect(component.gameVolume()).toBe(80);
-    expect(setGameVolumeSpy).toHaveBeenCalledWith(0.8);
-    expect(playAudioSpy).toHaveBeenCalledWith(AudioType.LEVEL_STAT);
+    expect(setSfxVolumeSpy).toHaveBeenCalledWith(0.8);
+    expect(mockHooks.onSfxPreview).toHaveBeenCalled();
     expect(analyticsManager.Log).toHaveBeenCalledWith(AnalyticsEventType.SettingsGameVolumeChanged, { volume: 80 });
   });
 
-  it('should update music volume on input without playing audio', () => {
-    const audioManager = TestBed.inject(AudioManagerService);
-    const setMusicVolumeSpy = vi.spyOn(audioManager, 'SetMusicVolume');
-    const playAudioSpy = vi.spyOn(audioManager, 'PlayAudio');
+  it('should update music volume on input without playing preview', () => {
+    const setMusicVolumeSpy = vi.spyOn(audioEngine, 'setMusicVolume');
 
     const fakeEvent = { target: { value: '40' } } as unknown as Event;
     component.onMusicVolumeInput(fakeEvent);
 
     expect(component.musicVolume()).toBe(40);
     expect(setMusicVolumeSpy).toHaveBeenCalledWith(0.4);
-    expect(playAudioSpy).not.toHaveBeenCalled();
+    expect(mockHooks.onMusicPreview).not.toHaveBeenCalled();
   });
 
-  it('should play AudioType.LEVEL_END_7 preview and log SettingsMusicVolumeChanged on music volume change', () => {
-    const audioManager = TestBed.inject(AudioManagerService);
-    const setMusicVolumeSpy = vi.spyOn(audioManager, 'SetMusicVolume');
-    const playAudioSpy = vi.spyOn(audioManager, 'PlayAudio');
-    const stopAudioSpy = vi.spyOn(audioManager, 'StopAudio');
+  it('should invoke music preview hooks and log SettingsMusicVolumeChanged on music volume change', () => {
+    const setMusicVolumeSpy = vi.spyOn(audioEngine, 'setMusicVolume');
 
     const fakeEvent = { target: { value: '60' } } as unknown as Event;
     component.onMusicVolumeChange(fakeEvent);
 
     expect(component.musicVolume()).toBe(60);
     expect(setMusicVolumeSpy).toHaveBeenCalledWith(0.6);
-    expect(stopAudioSpy).toHaveBeenCalledWith(AudioType.LEVEL_END_7);
-    expect(playAudioSpy).toHaveBeenCalledWith(AudioType.LEVEL_END_7, false, false, 2.0);
+    expect(mockHooks.onStopMusicPreview).toHaveBeenCalled();
+    expect(mockHooks.onMusicPreview).toHaveBeenCalled();
     expect(analyticsManager.Log).toHaveBeenCalledWith(AnalyticsEventType.SettingsMusicVolumeChanged, { volume: 60 });
   });
 
@@ -120,12 +144,9 @@ describe('UserSettings', () => {
     expect(analyticsManager.Log).toHaveBeenCalledWith(AnalyticsEventType.SettingsClearHighScores);
   });
 
-  it('should reset tutorial hints when onResetTutorialHints is called', () => {
-    const hintsManager = TestBed.inject(HintsManagerService);
-    const resetSpy = vi.spyOn(hintsManager, 'ResetAllTutorials');
-
+  it('should invoke tutorial reset hook when onResetTutorialHints is called', () => {
     component.onResetTutorialHints();
-    expect(resetSpy).toHaveBeenCalled();
+    expect(mockHooks.onResetTutorials).toHaveBeenCalled();
     expect(component.hintsReset()).toBe(true);
     expect(component.hintsSkipped()).toBe(false);
   });
@@ -137,12 +158,9 @@ describe('UserSettings', () => {
     expect(analyticsManager.Log).toHaveBeenCalledWith(AnalyticsEventType.SettingsLanguageChanged, { language: 'es' });
   });
 
-  it('should skip tutorial hints when onSkipTutorialHints is called', () => {
-    const hintsManager = TestBed.inject(HintsManagerService);
-    const skipSpy = vi.spyOn(hintsManager, 'SkipAllTutorials');
-
+  it('should invoke tutorial skip hook when onSkipTutorialHints is called', () => {
     component.onSkipTutorialHints();
-    expect(skipSpy).toHaveBeenCalled();
+    expect(mockHooks.onSkipTutorials).toHaveBeenCalled();
     expect(component.hintsSkipped()).toBe(true);
     expect(component.hintsReset()).toBe(false);
   });

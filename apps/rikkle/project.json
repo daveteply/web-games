@@ -30,7 +30,7 @@
         ],
         "styles": ["apps/rikkle/src/styles.scss"],
         "stylePreprocessorOptions": {
-          "includePaths": ["libs/ui/src/lib/styles", "apps/rikkle/src"]
+          "includePaths": ["libs/shared-ui/src/lib/styles", "apps/rikkle/src"]
         }
       },
       "configurations": {

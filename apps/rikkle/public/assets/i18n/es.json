@@ -21,7 +21,7 @@
     "NUKE_BUTTON": "¡Reiniciar todo! 💥",
     "NUKE_PROMPT": "💥 ¿Estás seguro? ¡Esto borrará todo el almacenamiento local, incluidos récords, partidas y ajustes!",
     "NUKE_CONFIRM": "¡Sí, borrar todo!",
-    "NUKE_SUCCESS": "¡Rikkle restablecido! Reiniciando partida...",
+    "NUKE_SUCCESS": "¡{{ appName }} restablecido! Reiniciando partida...",
     "CANCEL": "Cancelar",
     "CLEAR": "Borrar",
     "CLOSE": "Cerrar"
@@ -62,16 +62,16 @@
     "DISMISS": "Cerrar"
   },
   "PWA": {
-    "TITLE": "Añadir Rikkle a pantalla de inicio",
-    "INSTALLED_MSG": "¡Rikkle está instalado en tu dispositivo!",
-    "INSTALLED_SUB": "Puedes iniciar Rikkle directamente desde tu pantalla de inicio o escritorio.",
-    "BENEFITS_DESC": "¡Instala Rikkle para jugar sin conexión, iniciar al instante y disfrutar de pantalla completa!",
-    "IOS_TITLE": "Para añadir Rikkle a tu iPhone o iPad:",
+    "TITLE": "Añadir {{ appName }} a pantalla de inicio",
+    "INSTALLED_MSG": "¡{{ appName }} está instalado en tu dispositivo!",
+    "INSTALLED_SUB": "Puedes iniciar {{ appName }} directamente desde tu pantalla de inicio o escritorio.",
+    "BENEFITS_DESC": "¡Instala {{ appName }} para jugar sin conexión, iniciar al instante y disfrutar de pantalla completa!",
+    "IOS_TITLE": "Para añadir {{ appName }} a tu iPhone o iPad:",
     "IOS_STEP_1": "Toca el botón Compartir en Safari",
     "IOS_STEP_2": "Baja y toca Añadir a pantalla de inicio",
     "IOS_STEP_3": "Toca Añadir en la esquina superior derecha",
-    "GENERIC_DESC": "¡Instala Rikkle para jugar sin conexión, abrir desde tu escritorio y jugar a pantalla completa!",
-    "GENERIC_HINT": "Abre el menú del navegador y selecciona Instalar Rikkle o Añadir a pantalla de inicio.",
+    "GENERIC_DESC": "¡Instala {{ appName }} para jugar sin conexión, abrir desde tu escritorio y jugar a pantalla completa!",
+    "GENERIC_HINT": "Abre el menú del navegador y selecciona Instalar {{ appName }} o Añadir a pantalla de inicio.",
     "INSTALL_NOW": "Instalar ahora",
     "DONE": "Listo",
     "CLOSE": "Cerrar"
