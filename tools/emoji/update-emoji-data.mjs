@@ -1,7 +1,7 @@
 /**
  * update-emoji-data.mjs
  * Fetches latest Unicode emoji-test.txt specification and parses it into
- * apps/rikkle/public/assets/emoji-data.json with version tags and metadata.
+ * libs/shared/assets/emoji-data.json with version tags and metadata so all games share one dataset.
  */
 
 import fs from 'node:fs';
@@ -11,15 +11,18 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const UNICODE_EMOJI_URL = 'https://unicode.org/Public/emoji/15.1/emoji-test.txt';
+const UNICODE_EMOJI_URLS = [
+  'https://unicode.org/Public/emoji/latest/emoji-test.txt',
+  'https://unicode.org/Public/emoji/16.0/emoji-test.txt',
+];
 const LOCAL_FALLBACK_FILE = path.join(__dirname, 'emoji-test.txt');
-const TARGET_JSON_PATH = path.join(__dirname, '../../apps/rikkle/public/assets/emoji-data.json');
+const TARGET_JSON_PATH = path.join(__dirname, '../../libs/shared/assets/emoji-data.json');
 
 const groupStartId = '# group: ';
 const subGroupStartId = '# subgroup: ';
 const qualifiedId = '; fully-qualified';
 
-// Unwanted or controversial symbols for a casual puzzle game
+// Unwanted or controversial symbols for casual games
 const skipList = [
   'spade suit',
   'heart suit',
@@ -35,6 +38,11 @@ const skipList = [
   'middle finger',
   'flag:',
 ];
+
+function extractUnicodeVersion(content, fallbackVersion) {
+  const match = content.match(/^#\s*Version:\s*([0-9]+(?:\.[0-9]+)?)/m);
+  return match ? match[1] : fallbackVersion;
+}
 
 function parseLine(line) {
   const lineSegments = line.split(';');
@@ -63,20 +71,26 @@ function parseLine(line) {
 }
 
 async function loadEmojiTestContent() {
-  try {
-    console.info(`Fetching latest emoji test data from ${UNICODE_EMOJI_URL}...`);
-    const res = await fetch(UNICODE_EMOJI_URL, { signal: AbortSignal.timeout(10000) });
-    if (res.ok) {
-      console.info('Successfully downloaded Unicode emoji data.');
-      return { content: await res.text(), source: UNICODE_EMOJI_URL, version: '15.1' };
+  for (const url of UNICODE_EMOJI_URLS) {
+    try {
+      console.info(`Fetching latest emoji test data from ${url}...`);
+      const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+      if (res.ok) {
+        const content = await res.text();
+        const version = extractUnicodeVersion(content, '16.0');
+        console.info(`Successfully downloaded Unicode Emoji ${version} data.`);
+        return { content, source: url, version };
+      }
+    } catch (err) {
+      console.warn(`Network fetch failed for ${url} (${err.message}).`);
     }
-  } catch (err) {
-    console.warn(`Network fetch failed (${err.message}). Falling back to local ${LOCAL_FALLBACK_FILE}...`);
   }
 
   if (fs.existsSync(LOCAL_FALLBACK_FILE)) {
     const content = fs.readFileSync(LOCAL_FALLBACK_FILE, { encoding: 'utf-8' });
-    return { content, source: LOCAL_FALLBACK_FILE, version: '14.0' };
+    const version = extractUnicodeVersion(content, '14.0');
+    console.warn(`Falling back to local ${LOCAL_FALLBACK_FILE} (Unicode Emoji ${version}).`);
+    return { content, source: LOCAL_FALLBACK_FILE, version };
   }
 
   throw new Error('Unable to obtain emoji-test.txt from network or local file.');
@@ -131,6 +145,22 @@ async function main() {
     },
     groups: filteredData,
   };
+
+  if (fs.existsSync(TARGET_JSON_PATH)) {
+    try {
+      const existing = JSON.parse(fs.readFileSync(TARGET_JSON_PATH, 'utf-8'));
+      const sameVersion = existing?.metadata?.unicodeVersion === payload.metadata.unicodeVersion;
+      const sameGroups = JSON.stringify(existing?.groups) === JSON.stringify(payload.groups);
+      if (sameVersion && sameGroups) {
+        console.info(
+          `Emoji dataset is already up to date (Unicode ${version}, ${totalEmojis} emojis). No changes written.`,
+        );
+        return;
+      }
+    } catch {
+      // Proceed with overwrite if existing JSON cannot be parsed
+    }
+  }
 
   const targetDir = path.dirname(TARGET_JSON_PATH);
   if (!fs.existsSync(targetDir)) {

@@ -5,11 +5,21 @@
   "projectType": "library",
   "tags": ["scope:rikkle", "type:ui"],
   "targets": {
+    "test-build": {
+      "executor": "@angular/build:library",
+      "options": {
+        "tsConfig": "libs/ui/tsconfig.lib.json",
+        "inlineStyleLanguage": "scss",
+        "stylePreprocessorOptions": {
+          "includePaths": ["libs/shared-ui/src/lib/styles"]
+        }
+      }
+    },
     "test": {
       "executor": "@angular/build:unit-test",
       "options": {
         "tsConfig": "libs/ui/tsconfig.spec.json",
-        "buildTarget": "rikkle:build:development"
+        "buildTarget": "ui:test-build"
       }
     },
     "lint": {

@@ -1,47 +1,44 @@
-const fs = require('fs');
-const path = require('path');
-const { execSync } = require('child_process');
+const { execSync, spawnSync } = require('child_process');
 
-let versionString;
-try {
-  // Get date/time of last commit in format: YYYY.MM.DD.HHmm
-  const gitDate = execSync('git log -1 --format=%cd --date=format:%Y.%m.%d.%H%m', { encoding: 'utf8' }).trim();
-  if (gitDate) {
-    versionString = `v${gitDate}`;
+function computeVersion() {
+  try {
+    // Get date/time of last commit in format: YYYY.MM.DD.HHmm
+    const gitDate = execSync('git log -1 --format=%cd --date=format:%Y.%m.%d.%H%m', {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (gitDate) {
+      return `v${gitDate}`;
+    }
+  } catch {
+    // Fallback if git command fails or not in a git repository
   }
-} catch (e) {
-  // Fallback if git command fails or not in a git repository
-}
 
-if (!versionString) {
   const now = new Date();
   const year = now.getFullYear();
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
   const hours = String(now.getHours()).padStart(2, '0');
   const minutes = String(now.getMinutes()).padStart(2, '0');
-  versionString = `v${year}.${month}.${day}.${hours}${minutes}`;
+  return `v${year}.${month}.${day}.${hours}${minutes}`;
 }
 
-const content = `// Generated automatically during build
-export const APP_VERSION = '${versionString}';
-`;
+const versionString = computeVersion();
+const separatorIndex = process.argv.indexOf('--');
 
-const targetPath = path.join(__dirname, '..', 'libs', 'shared', 'src', 'lib', 'version.ts');
-
-const targetDir = path.dirname(targetPath);
-if (!fs.existsSync(targetDir)) {
-  fs.mkdirSync(targetDir, { recursive: true });
+if (separatorIndex === -1 || separatorIndex === process.argv.length - 1) {
+  console.log(versionString);
+  process.exit(0);
 }
 
-let currentContent = '';
-if (fs.existsSync(targetPath)) {
-  currentContent = fs.readFileSync(targetPath, 'utf8');
-}
+const nxArgs = process.argv.slice(separatorIndex + 1);
+const defineArg = `--define.__APP_VERSION__='"${versionString}"'`;
 
-if (currentContent !== content) {
-  fs.writeFileSync(targetPath, content, 'utf8');
-  console.log(`[set-version] Updated version to: ${versionString}`);
-} else {
-  console.log(`[set-version] Version unchanged (${versionString})`);
-}
+console.log(`[set-version] Injecting APP_VERSION=${versionString}`);
+
+const result = spawnSync('npx', ['nx', ...nxArgs, defineArg], {
+  stdio: 'inherit',
+  shell: process.platform === 'win32',
+});
+
+process.exit(result.status ?? 1);

@@ -5,11 +5,18 @@
   "projectType": "library",
   "tags": ["scope:rikkle", "type:graphics"],
   "targets": {
+    "test-build": {
+      "executor": "@angular/build:library",
+      "options": {
+        "tsConfig": "libs/graphics/tsconfig.lib.json",
+        "inlineStyleLanguage": "scss"
+      }
+    },
     "test": {
       "executor": "@angular/build:unit-test",
       "options": {
         "tsConfig": "libs/graphics/tsconfig.spec.json",
-        "buildTarget": "rikkle:build:development"
+        "buildTarget": "graphics:test-build"
       }
     },
     "lint": {

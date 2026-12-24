@@ -5,11 +5,18 @@
   "projectType": "library",
   "tags": ["scope:rikkle", "type:audio"],
   "targets": {
+    "test-build": {
+      "executor": "@angular/build:library",
+      "options": {
+        "tsConfig": "libs/audio/tsconfig.lib.json",
+        "inlineStyleLanguage": "scss"
+      }
+    },
     "test": {
       "executor": "@angular/build:unit-test",
       "options": {
         "tsConfig": "libs/audio/tsconfig.spec.json",
-        "buildTarget": "rikkle:build:development"
+        "buildTarget": "audio:test-build"
       }
     },
     "lint": {

@@ -18,6 +18,11 @@
         "assets": [
           "apps/rikkle/src/favicon.ico",
           {
+            "glob": "emoji-data.json",
+            "input": "libs/shared/assets",
+            "output": "assets"
+          },
+          {
             "glob": "**/*",
             "input": "apps/rikkle/public",
             "output": "assets"
