@@ -9,6 +9,7 @@
     "changa",
     "Deutsch",
     "Dodeca",
+    "domcontentloaded",
     "Español",
     "Forcefield",
     "Français",
@@ -22,10 +23,12 @@
     "Renderable",
     "rikkle",
     "SMAA",
+    "smol",
     "Synthwave",
     "Transloco",
     "tweenjs",
     "Tweens",
-    "webgl"
+    "webgl",
+    "winkdrop"
   ]
 }

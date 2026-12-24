@@ -22,7 +22,8 @@
     },
     "@angular/build:unit-test": {
       "options": {
-        "watch": false
+        "watch": false,
+        "polyfills": []
       },
       "inputs": ["default", "^production"],
       "cache": true

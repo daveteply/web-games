@@ -1,0 +1,41 @@
+<div id="app-container">
+  <header>
+    <mat-toolbar color="primary">
+      <button type="button" (click)="navHome()" class="home-link" aria-label="Home">
+        <div class="winkdrop-icon"></div>
+        <div class="logo"></div>
+      </button>
+
+      <!-- <button *ngIf="isWeb" (click)="ToggleAudio()" mat-icon-button aria-label="Sound On">
+        <mat-icon *ngIf="soundEnabled; else soundDisabled">volume_up</mat-icon>
+        <ng-template #soundDisabled>
+          <mat-icon>volume_off</mat-icon>
+        </ng-template>
+      </button> -->
+
+      <span class="spacer"></span>
+
+      <!--href="https://turbogeekbear.com"-->
+      <a matTooltip="Turbogeekbear website has been disabled" matTooltipPosition="left" target="_blank">
+        <div class="turbogeekbear-icon"></div>
+      </a>
+
+      @if (isWeb) {
+        <a
+          href="https://github.com/daveteply/web-games"
+          matTooltip="Check out the code on GitHub!"
+          matTooltipPosition="left"
+          target="_blank"
+        >
+          <img src="assets/GitHub-Mark-32px.png" alt="image of GitHub-Mark" />
+        </a>
+      }
+    </mat-toolbar>
+  </header>
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+  <footer>
+    <p class="footer-content">Use the <b>Hint button</b> if you're stuck. Watch out--it'll cost you points!</p>
+  </footer>
+</div>

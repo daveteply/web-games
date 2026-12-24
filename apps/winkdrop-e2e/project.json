@@ -1,0 +1,15 @@
+{
+  "name": "winkdrop-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/winkdrop-e2e/src",
+  "tags": ["scope:winkdrop", "type:e2e"],
+  "targets": {
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": ["apps/winkdrop-e2e/**/*.ts"]
+      }
+    }
+  }
+}

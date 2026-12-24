@@ -1,0 +1,104 @@
+{
+  "name": "winkdrop",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "wd",
+  "sourceRoot": "apps/winkdrop/src",
+  "tags": ["scope:winkdrop", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/winkdrop",
+        "index": "apps/winkdrop/src/index.html",
+        "browser": "apps/winkdrop/src/main.ts",
+        "polyfills": ["zone.js"],
+        "tsConfig": "apps/winkdrop/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          "apps/winkdrop/src/favicon.ico",
+          {
+            "glob": "emoji-data.json",
+            "input": "libs/shared/assets",
+            "output": "assets"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/winkdrop/public",
+            "output": "assets"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/winkdrop/public",
+            "output": ""
+          }
+        ],
+        "styles": [
+          "node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css",
+          "apps/winkdrop/src/styles.scss"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "800kB",
+              "maximumError": "1.2MB"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "6kB",
+              "maximumError": "10kB"
+            }
+          ],
+          "fileReplacements": [
+            {
+              "replace": "apps/winkdrop/src/environments/environment.ts",
+              "with": "apps/winkdrop/src/environments/environment.prod.ts"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular/build:dev-server",
+      "continuous": true,
+      "options": {
+        "host": "0.0.0.0",
+        "port": 4201
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "winkdrop:build:production"
+        },
+        "development": {
+          "buildTarget": "winkdrop:build:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {
+        "tsConfig": "apps/winkdrop/tsconfig.spec.json",
+        "buildTarget": "winkdrop:build:development",
+        "polyfills": ["zone.js"]
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": ["apps/winkdrop/**/*.ts", "apps/winkdrop/**/*.html"]
+      }
+    }
+  }
+}

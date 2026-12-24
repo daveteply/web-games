@@ -13,4 +13,4 @@ Playwright automated browser test suite for Rikkle.
 
 ## Commands
 
-- **Run E2E Tests**: `npx nx e2e rikkle-e2e` (or `npm run e2e`)
+- **Run E2E Tests**: `npx nx e2e rikkle-e2e` (or `npm run e2e:rikkle`)

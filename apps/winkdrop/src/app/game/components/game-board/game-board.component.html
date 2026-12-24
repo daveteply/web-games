@@ -1,0 +1,14 @@
+<div id="game-board">
+  <div class="grid-rows">
+    @for (row of gameBoard.grid; track $index) {
+      <div class="grid-row">
+        @for (tile of row; track $index) {
+          <wd-game-board-tile [tile]="tile" [disabled]="boardDisabled"></wd-game-board-tile>
+        }
+      </div>
+    }
+  </div>
+  <div class="main-progress">
+    <mat-progress-bar mode="determinate" [value]="matchProgress"></mat-progress-bar>
+  </div>
+</div>

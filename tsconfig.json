@@ -13,6 +13,15 @@
       "path": "./apps/rikkle-e2e/tsconfig.e2e.json"
     },
     {
+      "path": "./apps/winkdrop/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/winkdrop/tsconfig.spec.json"
+    },
+    {
+      "path": "./apps/winkdrop-e2e/tsconfig.e2e.json"
+    },
+    {
       "path": "./libs/engine/tsconfig.lib.json"
     },
     {

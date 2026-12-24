@@ -36,6 +36,10 @@ module.exports = defineConfig([
               sourceTag: 'scope:rikkle',
               onlyDependOnLibsWithTags: ['scope:rikkle', 'scope:shared'],
             },
+            {
+              sourceTag: 'scope:winkdrop',
+              onlyDependOnLibsWithTags: ['scope:winkdrop', 'scope:shared'],
+            },
             // Architectural layer hierarchy
             {
               sourceTag: 'type:app',
@@ -120,6 +124,29 @@ module.exports = defineConfig([
         {
           type: 'element',
           prefix: 'wg',
+          style: 'kebab-case',
+        },
+      ],
+    },
+  },
+  {
+    files: ['apps/winkdrop/**/*.ts'],
+    rules: {
+      // Temporary until Winkdrop migrates from zone.js / Eager change detection to zoneless / Signals
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
+      '@angular-eslint/directive-selector': [
+        'error',
+        {
+          type: 'attribute',
+          prefix: 'wd',
+          style: 'camelCase',
+        },
+      ],
+      '@angular-eslint/component-selector': [
+        'error',
+        {
+          type: 'element',
+          prefix: 'wd',
           style: 'kebab-case',
         },
       ],

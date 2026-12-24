@@ -1,12 +1,16 @@
 {
-  "name": "WebGL-V1 (Rikkle) Dev Container",
+  "name": "Web Games Dev Container",
   "build": {
     "dockerfile": "Dockerfile"
   },
-  "forwardPorts": [4200],
+  "forwardPorts": [4200, 4201],
   "portsAttributes": {
     "4200": {
-      "label": "Angular Dev Server",
+      "label": "Rikkle Dev Server",
+      "onAutoForward": "notify"
+    },
+    "4201": {
+      "label": "Winkdrop Dev Server",
       "onAutoForward": "notify"
     }
   },
