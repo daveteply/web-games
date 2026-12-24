@@ -50,8 +50,8 @@ Welcome to the sights and sounds of **Rikkle**!
 
 ## 💻 Commands
 
-- **Serve Dev**: `npx nx serve rikkle` (or `npm start`, `http://localhost:4200`)
-- **Build Production**: `npx nx build rikkle` (or `npm run build` → `dist/apps/rikkle/browser`)
+- **Serve Dev**: `npx nx serve rikkle` (or `npm run start:rikkle`, `http://localhost:4200`)
+- **Build Production**: `npx nx build rikkle` (or `npm run build:rikkle` → `dist/apps/rikkle/browser`)
 - **Run Unit Tests**: `npx nx test rikkle`
 - **Lint**: `npx nx lint rikkle`
-- **Run E2E Tests**: `npx nx e2e rikkle-e2e` (or `npm run e2e`)
+- **Run E2E Tests**: `npx nx e2e rikkle-e2e` (or `npm run e2e:rikkle`)

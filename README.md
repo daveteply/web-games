@@ -60,7 +60,7 @@ web-games/
 
 ```bash
 # Rikkle (http://localhost:4200)
-npm start
+npm run start:rikkle
 # or: npx nx serve rikkle
 
 # Winkdrop (http://localhost:4201)
@@ -71,9 +71,9 @@ npm run start:winkdrop
 ### Production Builds
 
 ```bash
-npm run build              # Build Rikkle -> dist/apps/rikkle/browser
+npm run build:rikkle       # Build Rikkle -> dist/apps/rikkle/browser
 npm run build:winkdrop     # Build Winkdrop -> dist/apps/winkdrop/browser
-npm run build:all          # Build all applications
+npm run build              # Build all applications
 ```
 
 ### Unit Tests, Linting & Formatting
@@ -97,9 +97,9 @@ npx nx lint winkdrop
 ### End-to-End (E2E) Tests
 
 ```bash
-npm run e2e                # Run Rikkle Playwright E2E tests (port 4200)
+npm run e2e:rikkle         # Run Rikkle Playwright E2E tests (port 4200)
 npm run e2e:winkdrop       # Run Winkdrop Playwright E2E tests (port 4201)
-npm run e2e:all            # Run all Playwright E2E test suites
+npm run e2e                # Run all Playwright E2E test suites
 ```
 
 ### Tooling & Project Graph
@@ -115,4 +115,4 @@ npm run update-emoji       # Refresh shared libs/shared/assets/emoji-data.json
 
 - **Pull Request CI** ([.github/workflows/pr-build.yml](.github/workflows/pr-build.yml)): Automatically runs `nx affected` for linting, formatting, Vitest unit tests, production builds, and Playwright E2E tests.
 - **Monthly Emoji Refresh** ([.github/workflows/update-emoji-data.yml](.github/workflows/update-emoji-data.yml)): Checks for Unicode emoji dataset updates and opens a PR when `libs/shared/assets/emoji-data.json` changes.
-- **Vercel Hosting**: Each game is deployed as an independent Vercel project connected to this repository (Root Directory left blank so Nx runs at workspace root), using per-app build commands (`npm run build` / `npm run build:winkdrop`), output directories (`dist/apps/<app>/browser`), and `npx nx-ignore <app>` as the Ignored Build Step.
+- **Vercel Hosting**: Each game is deployed as an independent Vercel project connected to this repository (Root Directory left blank so Nx runs at workspace root), using per-app build commands (`npm run build:rikkle` / `npm run build:winkdrop`), output directories (`dist/apps/<app>/browser`), and `npx nx-ignore <app>` as the Ignored Build Step.
