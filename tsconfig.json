@@ -10,6 +10,9 @@
       "path": "./apps/rikkle/tsconfig.spec.json"
     },
     {
+      "path": "./apps/rikkle-e2e/tsconfig.e2e.json"
+    },
+    {
       "path": "./libs/engine/tsconfig.lib.json"
     },
     {

@@ -1,7 +1,20 @@
-import { Injectable } from '@angular/core';
+import { Injectable, InjectionToken, Provider, inject } from '@angular/core';
 import type { Dict } from 'mixpanel-browser';
 
-export const MIXPANEL_TOKEN = '28b44f3bae1356f754ef458b4ae316c6';
+export interface AnalyticsConfig {
+  token: string;
+  autocapture?: boolean;
+  recordSessionsPercent?: number;
+  enabled?: boolean;
+}
+
+export const ANALYTICS_CONFIG = new InjectionToken<AnalyticsConfig | null>('ANALYTICS_CONFIG', {
+  factory: () => null,
+});
+
+export function provideAnalytics(config: AnalyticsConfig): Provider {
+  return { provide: ANALYTICS_CONFIG, useValue: config };
+}
 
 export enum AnalyticsEventType {
   // Share
@@ -56,25 +69,36 @@ type MixpanelInstance = typeof import('mixpanel-browser').default;
   providedIn: 'root',
 })
 export class AnalyticsManagerService {
+  private readonly config = inject(ANALYTICS_CONFIG, { optional: true });
   private _mixpanel: MixpanelInstance | null = null;
   private _initPromise: Promise<void> | null = null;
   private _queue: ((mp: MixpanelInstance) => void)[] = [];
 
   constructor() {
-    void this.init();
+    if (this.config?.token && this.config.enabled !== false) {
+      void this.init(this.config.token);
+    }
   }
 
-  public init(token = MIXPANEL_TOKEN): Promise<void> {
+  public init(token?: string): Promise<void> {
     if (this._initPromise) {
       return this._initPromise;
     }
 
+    const resolvedToken = token ?? this.config?.token;
+    if (!resolvedToken || this.config?.enabled === false) {
+      return Promise.resolve();
+    }
+
+    const autocapture = this.config?.autocapture ?? true;
+    const recordSessionsPercent = this.config?.recordSessionsPercent ?? 100;
+
     this._initPromise = import('mixpanel-browser')
       .then((module) => {
         const mp = module.default;
-        mp.init(token, {
-          autocapture: true,
-          record_sessions_percent: 100,
+        mp.init(resolvedToken, {
+          autocapture,
+          record_sessions_percent: recordSessionsPercent,
         });
         this._mixpanel = mp;
         while (this._queue.length > 0) {

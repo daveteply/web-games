@@ -15,6 +15,7 @@ Reactive game state management powered by Angular Signals for Rikkle.
 - **Level Configuration Signals**: `levelGeometryType`, `levelMaterialType`, `gravityType`, `levelOrientation` (and computed `isHorizontal`), and `levelTransitionType`.
 - **Theme & Appearance Signals**: `levelColors`, `levelColorScheme`, and `emojiInfo` for active level palette and emoji metadata.
 - **`levelStats`**: Move counts, earned moves, fastest match times, fast match bonus totals, perfect match bonuses, and cleared piece counts.
+- **Feature Flags (`feature-flags.service.ts`)**: Dynamic feature toggling, URL query overrides, console cheats (`window.rikkle`), and keyboard cheat sequences for testing gameplay modes (see [Feature Flags & Cheat Codes Guide](src/lib/feature-flags/README.md)).
 
 ## Testing & Linting
 

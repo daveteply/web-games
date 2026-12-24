@@ -4,7 +4,7 @@
   "projectType": "application",
   "prefix": "wgl",
   "sourceRoot": "apps/rikkle/src",
-  "tags": ["scope:app"],
+  "tags": ["scope:rikkle", "type:app"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",

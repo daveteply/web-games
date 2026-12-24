@@ -1,17 +1,34 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, InjectionToken, Provider, inject } from '@angular/core';
 import { StorageService } from './storage/storage.service';
 
-const HAPTICS_STORAGE_KEY = 'rikkle_haptics_enabled';
+export const DEFAULT_HAPTICS_STORAGE_KEY = 'haptics_enabled';
+
+export interface HapticsConfig {
+  storageKey?: string;
+}
+
+export const HAPTICS_CONFIG = new InjectionToken<HapticsConfig>('HAPTICS_CONFIG', {
+  factory: () => ({ storageKey: DEFAULT_HAPTICS_STORAGE_KEY }),
+});
+
+export function provideHaptics(config: HapticsConfig): Provider {
+  return { provide: HAPTICS_CONFIG, useValue: config };
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class HapticsManagerService {
   private storageService = inject(StorageService);
+  private config = inject(HAPTICS_CONFIG);
   private _hapticsEnabled: boolean;
 
+  private get storageKey(): string {
+    return this.config.storageKey ?? DEFAULT_HAPTICS_STORAGE_KEY;
+  }
+
   constructor() {
-    const saved = this.storageService.getItem<boolean>(HAPTICS_STORAGE_KEY);
+    const saved = this.storageService.getItem<boolean>(this.storageKey);
     this._hapticsEnabled = saved ?? true;
   }
 
@@ -40,7 +57,7 @@ export class HapticsManagerService {
 
   public set HapticsEnabled(enabled: boolean) {
     this._hapticsEnabled = enabled;
-    this.storageService.setItem(HAPTICS_STORAGE_KEY, enabled);
+    this.storageService.setItem(this.storageKey, enabled);
   }
 
   /**

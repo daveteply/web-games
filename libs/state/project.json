@@ -3,7 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/state/src",
   "projectType": "library",
-  "tags": ["scope:state"],
+  "tags": ["scope:rikkle", "type:state"],
   "targets": {
     "test": {
       "executor": "@angular/build:unit-test",

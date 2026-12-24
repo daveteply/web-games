@@ -3,7 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/audio/src",
   "projectType": "library",
-  "tags": ["scope:audio"],
+  "tags": ["scope:rikkle", "type:audio"],
   "targets": {
     "test": {
       "executor": "@angular/build:unit-test",

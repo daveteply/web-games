@@ -1,6 +1,10 @@
-import { Vector3 } from 'three';
+export interface Point3D {
+  x: number;
+  y: number;
+  z: number;
+}
 
 export interface PiecePoints {
-  polarCoords: Vector3;
+  polarCoords: Point3D;
   rotationY: number;
 }

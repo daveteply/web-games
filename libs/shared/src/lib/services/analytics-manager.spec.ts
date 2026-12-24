@@ -2,7 +2,9 @@ import { TestBed } from '@angular/core/testing';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import mixpanel from 'mixpanel-browser';
 
-import { AnalyticsManagerService, AnalyticsEventType, MIXPANEL_TOKEN } from './analytics-manager';
+import { AnalyticsManagerService, AnalyticsEventType, provideAnalytics } from './analytics-manager';
+
+const TEST_MIXPANEL_TOKEN = 'test-mixpanel-token';
 
 const { mockMixpanel } = vi.hoisted(() => {
   const mock = {
@@ -26,20 +28,32 @@ describe('AnalyticsManagerService', () => {
 
   beforeEach(async () => {
     vi.clearAllMocks();
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      providers: [provideAnalytics({ token: TEST_MIXPANEL_TOKEN })],
+    });
     service = TestBed.inject(AnalyticsManagerService);
     await service.init();
   });
 
-  it('should be created and initialize Mixpanel with project token and configuration', () => {
+  it('should be created and initialize Mixpanel with configured project token', () => {
     expect(service).toBeTruthy();
     expect(mixpanel.init).toHaveBeenCalledWith(
-      MIXPANEL_TOKEN,
+      TEST_MIXPANEL_TOKEN,
       expect.objectContaining({
         autocapture: true,
         record_sessions_percent: 100,
       }),
     );
+  });
+
+  it('should no-op initialization when no analytics config is provided', async () => {
+    vi.clearAllMocks();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    const unconfigured = TestBed.inject(AnalyticsManagerService);
+    await unconfigured.init();
+
+    expect(mixpanel.init).not.toHaveBeenCalled();
   });
 
   it('should track mapped event names for AnalyticsEventType', () => {
@@ -76,12 +90,14 @@ describe('AnalyticsManagerService', () => {
 
   it('should queue actions until Mixpanel is loaded', async () => {
     vi.clearAllMocks();
-    const uninitializedService = new AnalyticsManagerService();
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    const uninitializedService = TestBed.inject(AnalyticsManagerService);
     uninitializedService.Track('Queued_Event', { test: true });
 
     expect(mixpanel.track).not.toHaveBeenCalledWith('Queued_Event', { test: true });
 
-    await uninitializedService.init();
+    await uninitializedService.init(TEST_MIXPANEL_TOKEN);
 
     expect(mixpanel.track).toHaveBeenCalledWith('Queued_Event', { test: true });
   });

@@ -3,7 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "sourceRoot": "apps/rikkle-e2e/src",
-  "tags": ["scope:e2e"],
+  "tags": ["scope:rikkle", "type:e2e"],
   "targets": {
     "lint": {
       "executor": "@angular-eslint/builder:lint",

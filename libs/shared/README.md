@@ -14,7 +14,6 @@ Cross-cutting utility functions, storage drivers, analytics, device sensors, and
 - **High Scores (`high-score-manager.ts`)**: Local and persistent leaderboard/high score persistence.
 - **PWA Install (`pwa-install.ts`)**: Service worker and `beforeinstallprompt` lifecycle management.
 - **App Visibility (`app-visibility.ts`)**: Page visibility monitoring for automatic pausing and background throttling.
-- **Feature Flags (`feature-flags.service.ts`)**: Dynamic feature toggling, URL query overrides, console cheats (`window.rikkle`), and keyboard cheat sequences for testing gameplay modes (see [Feature Flags & Cheat Codes Guide](src/lib/services/feature-flags/README.md)).
 - **Version Metadata (`version.ts`)**: Auto-generated `APP_VERSION` stamp updated at build/start time via `tools/set-version.js`.
 
 ## Testing & Linting

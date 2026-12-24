@@ -27,50 +27,54 @@ module.exports = defineConfig([
           enforceBuildableLibDependency: false,
           allow: [],
           depConstraints: [
+            // Domain scope isolation (multi-game boundaries)
             {
-              sourceTag: 'scope:app',
-              onlyDependOnLibsWithTags: [
-                'scope:ui',
-                'scope:graphics',
-                'scope:state',
-                'scope:audio',
-                'scope:engine',
-                'scope:shared',
-              ],
-            },
-            {
-              sourceTag: 'scope:e2e',
-              onlyDependOnLibsWithTags: [],
-            },
-            {
-              sourceTag: 'scope:ui',
-              onlyDependOnLibsWithTags: [
-                'scope:graphics',
-                'scope:state',
-                'scope:audio',
-                'scope:shared',
-                'scope:engine',
-              ],
-            },
-            {
-              sourceTag: 'scope:graphics',
-              onlyDependOnLibsWithTags: ['scope:state', 'scope:engine', 'scope:audio', 'scope:shared'],
-            },
-            {
-              sourceTag: 'scope:state',
-              onlyDependOnLibsWithTags: ['scope:engine', 'scope:shared'],
-            },
-            {
-              sourceTag: 'scope:audio',
-              onlyDependOnLibsWithTags: ['scope:engine', 'scope:shared'],
-            },
-            {
-              sourceTag: 'scope:engine',
+              sourceTag: 'scope:shared',
               onlyDependOnLibsWithTags: ['scope:shared'],
             },
             {
-              sourceTag: 'scope:shared',
-              onlyDependOnLibsWithTags: ['scope:engine'],
+              sourceTag: 'scope:rikkle',
+              onlyDependOnLibsWithTags: ['scope:rikkle', 'scope:shared'],
+            },
+            // Architectural layer hierarchy
+            {
+              sourceTag: 'type:app',
+              onlyDependOnLibsWithTags: [
+                'type:ui',
+                'type:graphics',
+                'type:state',
+                'type:audio',
+                'type:engine',
+                'type:util',
+              ],
+            },
+            {
+              sourceTag: 'type:e2e',
+              onlyDependOnLibsWithTags: [],
+            },
+            {
+              sourceTag: 'type:ui',
+              onlyDependOnLibsWithTags: ['type:graphics', 'type:state', 'type:audio', 'type:engine', 'type:util'],
+            },
+            {
+              sourceTag: 'type:graphics',
+              onlyDependOnLibsWithTags: ['type:state', 'type:audio', 'type:engine', 'type:util'],
+            },
+            {
+              sourceTag: 'type:state',
+              onlyDependOnLibsWithTags: ['type:engine', 'type:util'],
+            },
+            {
+              sourceTag: 'type:audio',
+              onlyDependOnLibsWithTags: ['type:engine', 'type:util'],
+            },
+            {
+              sourceTag: 'type:engine',
+              onlyDependOnLibsWithTags: ['type:util'],
+            },
+            {
+              sourceTag: 'type:util',
+              onlyDependOnLibsWithTags: ['type:util'],
             },
           ],
         },

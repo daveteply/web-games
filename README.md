@@ -60,7 +60,7 @@ For detailed architectural and API documentation for each domain, explore their 
 - 💎 [**@rikkle/ui**](libs/ui/README.md): Glassmorphic HUD, Angular Material 3 dialogs, tabbed user settings, and game controls.
 - 🌐 [**apps/rikkle**](apps/rikkle/README.md): Root Angular 22 PWA deployment shell, localization bundles, and assets.
 - 🎭 [**apps/rikkle-e2e**](apps/rikkle-e2e/README.md): Playwright test suite for canvas dragging and game loop validation.
-- 🕹️ [**Feature Flags & Cheat Codes**](libs/shared/src/lib/services/feature-flags/README.md): Developer URL parameters, console helpers (`window.rikkle`), and keyboard overrides for testing specific level configurations.
+- 🕹️ [**Feature Flags & Cheat Codes**](libs/state/src/lib/feature-flags/README.md): Developer URL parameters, console helpers (`window.rikkle`), and keyboard overrides for testing specific level configurations.
 
 ---
 
