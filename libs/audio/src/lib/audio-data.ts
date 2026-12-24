@@ -126,7 +126,7 @@ export const GAME_SFX_AUDIO_LIST: AudioInfo[] = [
     audioType: AudioType.MATCH_FAIL,
   },
   {
-    url: 'assets/audio/sfx/long-match.mp3',
+    url: 'assets/audio/choir-harp-bless.mp3',
     audioType: AudioType.MATCH_LONG,
   },
   {

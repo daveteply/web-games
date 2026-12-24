@@ -19,7 +19,7 @@ Renderer-agnostic cross-game services, audio engine, emoji profiling, color pale
 - **PWA Install (`pwa-install.ts`)**: Service worker and `beforeinstallprompt` lifecycle management.
 - **App Visibility (`app-visibility.ts`)**: Page visibility monitoring for automatic pausing and background muting.
 - **Version Metadata (`version.ts`)**: Cache-safe build-time `APP_VERSION` injected via `@angular/build` `--define=__APP_VERSION__` (`tools/set-version.js`), defaulting to `'dev'` in unit tests without mutating tracked files.
-- **Shared Assets (`assets/emoji-data.json`)**: Compiled Unicode emoji dataset updated via `npm run update-emoji` (and monthly scheduled GitHub Action) and copied into each game app's `/assets/` output.
+- **Shared Assets (`assets/`)**: Compiled Unicode emoji dataset (`assets/emoji-data.json`, updated via `npm run update-emoji` and monthly scheduled GitHub Action), shared sound effects (`assets/audio/`), and shared fonts (`assets/fonts/material-icons.woff2`) copied into each game app's `/assets/` output.
 
 ## Testing & Linting
 

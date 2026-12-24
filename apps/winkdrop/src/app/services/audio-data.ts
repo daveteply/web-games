@@ -20,6 +20,6 @@ export const WINKDROP_AUDIO_TRACKS: AudioTrackDefinition[] = [
   { id: AudioType.InvalidSwipe, url: 'assets/audio/mixkit-high-tech-notification-bleep-2519.mp3', channel: 'sfx' },
   { id: AudioType.Hint, url: 'assets/audio/mixkit-fast-swipe-zoom-2627.mp3', channel: 'sfx' },
   { id: AudioType.TimeBonus, url: 'assets/audio/mixkit-game-flute-bonus-2313.mp3', channel: 'sfx' },
-  { id: AudioType.RareBonus, url: 'assets/audio/mixkit-choir-harp-bless-657.mp3', channel: 'sfx' },
+  { id: AudioType.RareBonus, url: 'assets/audio/choir-harp-bless.mp3', channel: 'sfx' },
   { id: AudioType.GameOver, url: 'assets/audio/mixkit-fairytale-game-over-1945.mp3', channel: 'sfx' },
 ];
