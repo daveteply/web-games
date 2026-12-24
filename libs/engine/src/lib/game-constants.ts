@@ -1,4 +1,5 @@
-import { MathUtils } from 'three';
+const DEG_TO_RAD = Math.PI / 180;
+const degToRad = (degrees: number): number => degrees * DEG_TO_RAD;
 
 // Drawing the cylindrical grid
 export const GRID_RADIUS = 6.5;
@@ -9,10 +10,10 @@ export const ROTATIONAL_CONSTANT = 75;
 export const WHEEL_START_POSITION = 50;
 
 // Establish single "step" around the radian circle
-export const GRID_INC = MathUtils.degToRad(GRID_STEP_DEGREES);
+export const GRID_INC = degToRad(GRID_STEP_DEGREES);
 // rotation
 const QUARTER_CIRCLE_DEGREES = 90;
-export const QUARTER_CIRCLE_RADIANS = MathUtils.degToRad(QUARTER_CIRCLE_DEGREES);
+export const QUARTER_CIRCLE_RADIANS = degToRad(QUARTER_CIRCLE_DEGREES);
 
 // Math related constants
 export const TWO_PI = 2 * Math.PI;

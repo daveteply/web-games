@@ -9,7 +9,7 @@ import { GravityType } from '@rikkle/engine';
 import { PowerMoveType } from '@rikkle/engine';
 import { PLAYABLE_TEXTURE_COUNT } from '@rikkle/engine';
 import { PRNG } from '@rikkle/shared';
-import { FeatureFlagsService } from '@rikkle/shared';
+import { FeatureFlagsService } from '@rikkle/state';
 
 describe('GameEngineService', () => {
   let service: GameEngineService;

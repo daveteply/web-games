@@ -4,7 +4,6 @@ export * from './lib/services/haptics-manager';
 export * from './lib/services/high-score-manager';
 export * from './lib/services/pwa-install';
 export * from './lib/services/storage/storage.service';
-export * from './lib/services/feature-flags/feature-flags.service';
 export * from './lib/services/language/language.model';
 export * from './lib/services/language/language.service';
 export * from './lib/services/language/language.testing';

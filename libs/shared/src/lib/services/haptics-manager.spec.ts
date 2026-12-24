@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { HapticsManagerService } from './haptics-manager';
+import { DEFAULT_HAPTICS_STORAGE_KEY, HapticsManagerService, provideHaptics } from './haptics-manager';
 import { StorageService } from './storage/storage.service';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
@@ -31,6 +31,19 @@ describe('HapticsManagerService', () => {
     service.HapticsEnabled = false;
 
     expect(service.hapticsEnabled).toBe(false);
+    expect(setItemSpy).toHaveBeenCalledWith(DEFAULT_HAPTICS_STORAGE_KEY, false);
+  });
+
+  it('should use custom storageKey when configured via provideHaptics', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideHaptics({ storageKey: 'rikkle_haptics_enabled' })],
+    });
+    const customStorage = TestBed.inject(StorageService);
+    const setItemSpy = vi.spyOn(customStorage, 'setItem');
+    const customHaptics = TestBed.inject(HapticsManagerService);
+
+    customHaptics.HapticsEnabled = false;
     expect(setItemSpy).toHaveBeenCalledWith('rikkle_haptics_enabled', false);
   });
 

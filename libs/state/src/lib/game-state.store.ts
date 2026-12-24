@@ -19,7 +19,8 @@ import {
   calculateLevelConfiguration,
   calculateLevelTransitionType,
 } from '@rikkle/engine';
-import { FeatureFlagsService, PRNG } from '@rikkle/shared';
+import { PRNG } from '@rikkle/shared';
+import { FeatureFlagsService } from './feature-flags/feature-flags.service';
 import { GameStatus } from './game-status';
 
 function createInitialLevelStats(): LevelStats {

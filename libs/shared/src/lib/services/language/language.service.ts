@@ -1,7 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { StorageService } from '../storage/storage.service';
-import { DEFAULT_LANGUAGE, STORAGE_KEY_LANGUAGE, SUPPORTED_LANGUAGES, SupportedLanguage } from './language.model';
+import { DEFAULT_LANGUAGE, LANGUAGE_CONFIG, STORAGE_KEY_LANGUAGE, SupportedLanguage } from './language.model';
 
 @Injectable({
   providedIn: 'root',
@@ -9,9 +9,18 @@ import { DEFAULT_LANGUAGE, STORAGE_KEY_LANGUAGE, SUPPORTED_LANGUAGES, SupportedL
 export class LanguageService {
   private transloco = inject(TranslocoService);
   private storage = inject(StorageService);
+  private config = inject(LANGUAGE_CONFIG);
 
-  readonly availableLanguages = signal<SupportedLanguage[]>(SUPPORTED_LANGUAGES);
-  readonly currentLanguageCode = signal<string>(DEFAULT_LANGUAGE);
+  private get defaultLanguage(): string {
+    return this.config.defaultLanguage ?? DEFAULT_LANGUAGE;
+  }
+
+  private get storageKey(): string {
+    return this.config.storageKey ?? STORAGE_KEY_LANGUAGE;
+  }
+
+  readonly availableLanguages = signal<SupportedLanguage[]>(this.config.supportedLanguages);
+  readonly currentLanguageCode = signal<string>(this.defaultLanguage);
   readonly currentLanguage = computed<SupportedLanguage>(
     () => this.availableLanguages().find((l) => l.code === this.currentLanguageCode()) ?? this.availableLanguages()[0],
   );
@@ -27,7 +36,7 @@ export class LanguageService {
 
   public resolveInitialLanguage(): string {
     // 1. Check storage for explicit user choice
-    const saved = this.storage.getItem<string>(STORAGE_KEY_LANGUAGE);
+    const saved = this.storage.getItem<string>(this.storageKey);
     if (saved && this.isSupported(saved)) {
       return saved;
     }
@@ -55,7 +64,7 @@ export class LanguageService {
       }
     }
 
-    return DEFAULT_LANGUAGE;
+    return this.defaultLanguage;
   }
 
   public setLanguage(code: string, persist = true): void {
@@ -67,7 +76,7 @@ export class LanguageService {
     this.transloco.setActiveLang(code);
 
     if (persist) {
-      this.storage.setItem(STORAGE_KEY_LANGUAGE, code);
+      this.storage.setItem(this.storageKey, code);
     }
   }
 

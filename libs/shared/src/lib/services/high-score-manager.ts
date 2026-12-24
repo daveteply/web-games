@@ -1,7 +1,25 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, InjectionToken, Provider, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { STORAGE_HIGH_SCORES } from '@rikkle/engine';
 import { StorageService } from './storage/storage.service';
+
+export const DEFAULT_HIGH_SCORES_STORAGE_KEY = 'High.Scores';
+export const DEFAULT_MAX_HIGH_SCORES = 5;
+
+export interface HighScoreConfig {
+  storageKey?: string;
+  maxEntries?: number;
+}
+
+export const HIGH_SCORE_CONFIG = new InjectionToken<HighScoreConfig>('HIGH_SCORE_CONFIG', {
+  factory: () => ({
+    storageKey: DEFAULT_HIGH_SCORES_STORAGE_KEY,
+    maxEntries: DEFAULT_MAX_HIGH_SCORES,
+  }),
+});
+
+export function provideHighScores(config: HighScoreConfig): Provider {
+  return { provide: HIGH_SCORE_CONFIG, useValue: config };
+}
 
 export interface HighScore {
   occurred: Date;
@@ -15,9 +33,18 @@ export interface HighScore {
 })
 export class HighScoreManagerService {
   private storageService = inject(StorageService);
+  private config = inject(HIGH_SCORE_CONFIG);
+
+  private get storageKey(): string {
+    return this.config.storageKey ?? DEFAULT_HIGH_SCORES_STORAGE_KEY;
+  }
+
+  private get maxEntries(): number {
+    return this.config.maxEntries ?? DEFAULT_MAX_HIGH_SCORES;
+  }
 
   public UpdateHighScores(gameOverScore: number): void {
-    const scores = this.storageService.getItem<HighScore[]>(STORAGE_HIGH_SCORES);
+    const scores = this.storageService.getItem<HighScore[]>(this.storageKey);
     if (scores) {
       // clear highlights
       scores.forEach((s) => (s.highlight = false));
@@ -25,8 +52,8 @@ export class HighScoreManagerService {
       scores.push({ occurred: new Date(), score: gameOverScore, highlight: true });
       // sort by highest score
       scores.sort((a, b) => (a.score > b.score ? -1 : 1));
-      // store only 5 highest scores
-      this.storeScores(scores.slice(0, 5));
+      // store only top N highest scores
+      this.storeScores(scores.slice(0, this.maxEntries));
     } else {
       const newScores: HighScore[] = [];
       newScores.push({ occurred: new Date(), score: gameOverScore, highlight: true });
@@ -36,7 +63,7 @@ export class HighScoreManagerService {
 
   public GetHighScores(): Observable<HighScore[]> {
     return new Observable((observer) => {
-      const scores = this.storageService.getItem<HighScore[]>(STORAGE_HIGH_SCORES);
+      const scores = this.storageService.getItem<HighScore[]>(this.storageKey);
       if (scores) {
         observer.next(scores);
       }
@@ -45,10 +72,10 @@ export class HighScoreManagerService {
   }
 
   public ClearHighScores(): void {
-    this.storageService.removeItem(STORAGE_HIGH_SCORES);
+    this.storageService.removeItem(this.storageKey);
   }
 
   private storeScores(scores: HighScore[]): void {
-    this.storageService.setItem(STORAGE_HIGH_SCORES, scores);
+    this.storageService.setItem(this.storageKey, scores);
   }
 }
