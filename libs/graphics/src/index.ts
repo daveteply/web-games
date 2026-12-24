@@ -23,15 +23,9 @@ export * from './lib/services/tween-group';
 // Materials & Textures
 export * from './lib/services/material/material-manager';
 export * from './lib/services/material/material-models';
-export * from './lib/services/material/color-schemes';
 export * from './lib/services/texture/texture-manager';
 export * from './lib/services/texture/game-texture';
 export * from './lib/services/texture/texture-info';
-export * from './lib/services/texture/emoji-support';
-
-// Save Game
-export * from './lib/services/save-game/save-game';
-export * from './lib/services/save-game/save-game-types';
 
 // Text
 export * from './lib/text/text-manager';

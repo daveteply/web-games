@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ProgressBar } from './progress-bar';
-import { provideTranslocoTesting } from '@rikkle/shared';
+import { provideTranslocoTesting } from '@web-games/shared';
 
 describe('ProgressBar', () => {
   let component: ProgressBar;

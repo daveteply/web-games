@@ -16,7 +16,7 @@ import {
   HighScoreManagerService,
   LanguageService,
   StorageService,
-} from '@rikkle/shared';
+} from '@web-games/shared';
 import { HintsManagerService } from '@rikkle/graphics';
 
 @Component({

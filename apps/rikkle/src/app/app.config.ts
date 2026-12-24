@@ -2,17 +2,19 @@ import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideTransloco } from '@jsverse/transloco';
-import { STORAGE_HIGH_SCORES } from '@rikkle/engine';
+import { STORAGE_HIGH_SCORES, STORAGE_SETTINGS_GAME_VOLUME, STORAGE_SETTINGS_MUSIC_VOLUME } from '@rikkle/engine';
 import {
   DEFAULT_LANGUAGE,
   STORAGE_KEY_LANGUAGE,
   SupportedLanguage,
   provideAnalytics,
+  provideAudioEngine,
+  provideEmoji,
   provideHaptics,
   provideHighScores,
   provideLanguage,
   provideStorage,
-} from '@rikkle/shared';
+} from '@web-games/shared';
 
 import { routes } from './app.routes';
 import { TranslocoHttpLoader } from './transloco-loader';
@@ -34,6 +36,11 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideStorage({ prefix: '' }),
     provideAnalytics({ token: RIKKLE_MIXPANEL_TOKEN }),
+    provideAudioEngine({
+      sfxVolumeKey: STORAGE_SETTINGS_GAME_VOLUME,
+      musicVolumeKey: STORAGE_SETTINGS_MUSIC_VOLUME,
+    }),
+    provideEmoji({ dataUrl: 'assets/emoji-data.json' }),
     provideHaptics({ storageKey: 'rikkle_haptics_enabled' }),
     provideHighScores({ storageKey: STORAGE_HIGH_SCORES }),
     provideLanguage({

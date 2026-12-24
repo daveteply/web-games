@@ -15,7 +15,7 @@ import { PowerMoveType } from '@rikkle/engine';
 import { GravityType } from '@rikkle/engine';
 import { LevelOrientationType } from '@rikkle/engine';
 import { AudioManagerService, AudioType } from '@rikkle/audio';
-import { HapticsManagerService } from '@rikkle/shared';
+import { HapticsManagerService } from '@web-games/shared';
 import { GameEngineService } from './game-engine';
 import { ObjectManagerService } from './object-manager';
 import { ScoringManagerService } from './scoring-manager';

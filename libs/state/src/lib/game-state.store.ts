@@ -19,9 +19,11 @@ import {
   calculateLevelConfiguration,
   calculateLevelTransitionType,
 } from '@rikkle/engine';
-import { PRNG } from '@rikkle/shared';
+import { ColorSchemeMeta, EmojiInfo, EmojiInfoSequence, PRNG } from '@web-games/shared';
 import { FeatureFlagsService } from './feature-flags/feature-flags.service';
 import { GameStatus } from './game-status';
+
+export type { ColorSchemeMeta, EmojiInfo, EmojiInfoSequence };
 
 function createInitialLevelStats(): LevelStats {
   return {
@@ -39,24 +41,6 @@ export interface MatchScoreResult {
   speedBonus: number;
   longMatchBonus: number;
   earnedMoves: number;
-}
-
-export interface ColorSchemeMeta {
-  name?: string;
-  emoji?: string;
-  colors: string[];
-}
-
-export interface EmojiInfoSequence {
-  sequence: number[];
-  desc: string;
-  emojiCode?: string;
-}
-
-export interface EmojiInfo {
-  group?: string;
-  subGroups?: string[];
-  emojiList?: EmojiInfoSequence[];
 }
 
 @Injectable({

@@ -16,7 +16,7 @@ import { LevelMaterialType } from '@rikkle/engine';
 import { LevelGeometryType } from '@rikkle/engine';
 import { GravityType } from '@rikkle/engine';
 import { PostProcessingManagerService } from './post-processing-manager';
-import { provideTranslocoTesting } from '@rikkle/shared';
+import { provideTranslocoTesting } from '@web-games/shared';
 
 describe('InteractionManagerService', () => {
   let service: InteractionManagerService;

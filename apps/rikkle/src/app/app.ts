@@ -2,7 +2,7 @@ import { Component, HostListener, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 
-import { AppVisibilityService } from '@rikkle/shared';
+import { AppVisibilityService } from '@web-games/shared';
 
 @Component({
   selector: 'wgl-root',

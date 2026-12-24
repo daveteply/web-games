@@ -4,7 +4,7 @@ import { vi } from 'vitest';
 
 import { LevelComplete } from './level-complete';
 import { UserSettings } from '../user-settings/user-settings';
-import { provideTranslocoTesting } from '@rikkle/shared';
+import { provideTranslocoTesting } from '@web-games/shared';
 import { ShareManagerService } from '@rikkle/graphics';
 
 describe('LevelComplete', () => {

@@ -6,7 +6,7 @@ import { mainTweenGroup } from './tween-group';
 import { MathUtils, Object3D, PerspectiveCamera, PointLight } from 'three';
 
 import { AudioManagerService, AudioType } from '@rikkle/audio';
-import { HapticsManagerService } from '@rikkle/shared';
+import { HapticsManagerService } from '@web-games/shared';
 import { ScoringManagerService } from './scoring-manager';
 import { MaterialManagerService } from './material/material-manager';
 import { GameEngineService } from './game-engine';

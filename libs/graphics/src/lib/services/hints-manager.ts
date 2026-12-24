@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { LanguageService, StorageService } from '@rikkle/shared';
+import { LanguageService, StorageService } from '@web-games/shared';
 import {
   STORAGE_HINT_GAME_MENU,
   STORAGE_HINT_HOW_TO_PLAY,

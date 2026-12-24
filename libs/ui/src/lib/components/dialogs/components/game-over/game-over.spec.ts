@@ -4,7 +4,7 @@ import { vi } from 'vitest';
 
 import { GameOver } from './game-over';
 import { UserSettings } from '../user-settings/user-settings';
-import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@rikkle/shared';
+import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@web-games/shared';
 
 describe('GameOver', () => {
   let component: GameOver;

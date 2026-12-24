@@ -13,11 +13,10 @@ Three.js 3D rendering pipeline, procedural materials, shader effects, and scene 
 - **Post-Processing & Shaders (`post-processing-manager.ts`, `shockwave.shader.ts`, `tension.shader.ts`)**: EffectComposer pipeline featuring edge `OutlinePass`, SMAA anti-aliasing, radial bomb shockwave distortion, and low-move tension vignette shaders.
 - **Object Management (`object-manager.ts`)**: Lifecycle of 3D `GameWheel` stacks and `GamePiece` objects (Cubes, Cylinders, Dodecahedrons) across vertical and horizontal orientations.
 - **Procedural Textures & Materials**:
-  - `material-manager.ts`: Generates specular Phong materials and dynamic bump maps.
-  - `texture-manager.ts`: High-res procedural canvas rendering, 256x256 synchronous `CanvasTexture` emoji generation, and color schemes.
-  - `emoji-support.ts`: Device canary version detection (Unicode 1.0–16.0) and missing-glyph/tofu filtering.
+  - `material-manager.ts`: Generates specular Phong materials and dynamic bump maps using `@web-games/shared` color schemes.
+  - `texture-manager.ts`: Wraps `@web-games/shared`'s `EmojiDataService` 2D canvas output into Three.js `CanvasTexture`s and manages procedural bump maps.
 - **Effects & Particles (`effects-manager.ts`, `particle-emitter.ts`, `confetti-burst.ts`, `star-field.ts`)**: Spark particle bursts, confetti celebration bursts, dynamic gravity drop/implode/explode removal animations, and background starfields.
-- **Interaction, Scoring & Persistence (`interaction-manager.ts`, `hints-manager.ts`, `scoring-manager.ts`, `save-game.ts`)**: Pointer/touch drag rotation, collision detection, animated hint highlights, match timer/score orchestration, and deterministic game state serialization.
+- **Interaction & Scoring (`interaction-manager.ts`, `hints-manager.ts`, `scoring-manager.ts`)**: Pointer/touch drag rotation, collision detection, animated hint highlights, and match timer/score orchestration.
 - **Floating 3D Splash Text (`text-manager.ts`, `splash-text.ts`)**: In-situ 3D floating score bonuses and combo text with black outlines and multilingual CJK font switching (`NotoSansJP`).
 - **Victory Card Social Sharing (`share-manager.ts`)**: High-DPI 2D canvas victory card generator with localized stats and Web Share API / clipboard integration.
 

@@ -13,9 +13,8 @@ import { PieceMaterials, PieceSideMaterial, WheelMaterial, GameMaterials } from 
 import { LevelMaterialType } from '@rikkle/engine';
 import { GameTexture } from '../texture/game-texture';
 import { PowerMoveType } from '@rikkle/engine';
-import { COLOR_SCHEMES, ColorSchemeData } from './color-schemes';
 import { BUMP_SCALE } from '@rikkle/engine';
-import { arrayShuffle, PRNG } from '@rikkle/shared';
+import { COLOR_SCHEMES, ColorSchemeData, arrayShuffle, PRNG } from '@web-games/shared';
 
 @Injectable({
   providedIn: 'root',

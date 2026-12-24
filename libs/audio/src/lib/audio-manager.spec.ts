@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { AudioManagerService } from './audio-manager';
 import { AudioType, AUDIO_LIST, BACKGROUND_MUSIC_AUDIO_TYPES } from './audio-data';
-import { AppVisibilityService, StorageService } from '@rikkle/shared';
+import { AppVisibilityService, StorageService } from '@web-games/shared';
 
 describe('AudioManagerService', () => {
   let service: AudioManagerService;

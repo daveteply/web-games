@@ -8,7 +8,7 @@ import { LevelOrientationType } from '@rikkle/engine';
 import { GravityType } from '@rikkle/engine';
 import { PowerMoveType } from '@rikkle/engine';
 import { PLAYABLE_TEXTURE_COUNT } from '@rikkle/engine';
-import { PRNG } from '@rikkle/shared';
+import { PRNG } from '@web-games/shared';
 import { FeatureFlagsService } from '@rikkle/state';
 
 describe('GameEngineService', () => {

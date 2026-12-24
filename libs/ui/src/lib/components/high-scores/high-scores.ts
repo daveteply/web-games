@@ -1,6 +1,6 @@
 import { Component, input, signal, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HighScore, HighScoreManagerService, LanguageService } from '@rikkle/shared';
+import { HighScore, HighScoreManagerService, LanguageService } from '@web-games/shared';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({

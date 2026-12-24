@@ -4,7 +4,7 @@ import { vi } from 'vitest';
 
 import { TextManagerService } from './text-manager';
 import { SplashMotionStyle } from './splash-text';
-import { LanguageService, provideTranslocoTesting } from '@rikkle/shared';
+import { LanguageService, provideTranslocoTesting } from '@web-games/shared';
 
 describe('TextManagerService', () => {
   let service: TextManagerService;

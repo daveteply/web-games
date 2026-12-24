@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { SaveGameService } from './save-game';
-import { StorageService } from '@rikkle/shared';
+import { StorageService } from '@web-games/shared';
 import { LevelOrientationType } from '@rikkle/engine';
 
 class MockStorageService {

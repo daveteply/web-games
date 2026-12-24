@@ -8,7 +8,7 @@ import { LevelAnimationStyle } from '@rikkle/engine';
 import { LevelOrientationType } from '@rikkle/engine';
 import { GravityType } from '@rikkle/engine';
 import { PowerMoveType } from '@rikkle/engine';
-import { provideTranslocoTesting } from '@rikkle/shared';
+import { provideTranslocoTesting } from '@web-games/shared';
 
 describe('EffectsManagerService', () => {
   let service: EffectsManagerService;

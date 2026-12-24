@@ -1,4 +1,3 @@
-import { DOCUMENT } from '@angular/common';
 import { Injectable, inject, isDevMode } from '@angular/core';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 
@@ -25,31 +24,19 @@ import {
   LevelOrientationType,
   PowerMoveType,
 } from '@rikkle/engine';
-import {
-  detectMaxSupportedEmojiVersion,
-  filterSupportedEmojis,
-  EmojiCode,
-  EmojiGroup,
-  EmojiDataPayload,
-  EMOJI_FONT_STACK,
-} from './emoji-support';
 import { BumpTextures, BumpSymbolTextures, PowerMoveTextures } from './texture-info';
-import { arrayShuffle, PRNG } from '@rikkle/shared';
+import { arrayShuffle, EmojiCode, EmojiDataService, EmojiGroup, PRNG } from '@web-games/shared';
 import { GameTexture } from './game-texture';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TextureManagerService {
-  private document = inject(DOCUMENT);
+  private emojiData = inject(EmojiDataService);
   private store = inject(GameStateStore);
 
   private _loaderManager: LoadingManager;
   private _textureLoader: TextureLoader;
-
-  private _emojiDataCache: EmojiGroup[] | null = null;
-  private _maxSupportedEmojiVersion: number | null = null;
-  private _isEmojiLoading = false;
 
   private _levelGeometryType!: LevelGeometryType;
   private _levelMaterialType!: LevelMaterialType;
@@ -88,16 +75,11 @@ export class TextureManagerService {
   }
 
   public SetEmojiDataCache(groups: EmojiGroup[]): void {
-    this._emojiDataCache = groups;
+    this.emojiData.setEmojiDataCache(groups);
   }
 
   public async PreloadEmojiData(): Promise<void> {
-    if (this._emojiDataCache || this._isEmojiLoading) return;
-    try {
-      await this.fetchEmojiData();
-    } catch {
-      // Background preload can fail silently
-    }
+    await this.emojiData.preload();
   }
 
   public InitLevelTextures(
@@ -226,10 +208,19 @@ export class TextureManagerService {
   private async loadEmojiTextures(playableTextureCount: number, rng?: PRNG): Promise<void> {
     try {
       this.LevelTextureLoadProgress.next(25);
-      const emojiGroups = await this.fetchEmojiData();
+      const emojiGroups = await this.emojiData.loadEmojiGroups();
       this.LevelTextureLoadProgress.next(60);
 
-      const selectedEmojis = this.randomEmojiCodeList(emojiGroups, playableTextureCount, rng);
+      const selection = this.emojiData.selectRandomEmojiSet(emojiGroups, playableTextureCount, { rng });
+      const selectedEmojis = selection?.emojis ?? [];
+      if (selection) {
+        this.store.updateEmojiGroup(selection.group);
+        if (isDevMode()) {
+          console.info('emoji group: ', selection.group);
+        }
+        this.store.updateEmojiSubGroups(selection.subGroups);
+      }
+
       this.store.updateEmojiList(
         selectedEmojis.map((s) => ({
           desc: s.desc,
@@ -256,28 +247,9 @@ export class TextureManagerService {
   }
 
   private createEmojiTexture(emoji: EmojiCode): GameTexture {
-    const canvas = this.document.createElement('canvas');
-    canvas.width = CANVAS_TEXTURE_SCALE;
-    canvas.height = CANVAS_TEXTURE_SCALE;
-    const ctx = canvas.getContext('2d');
-
-    if (ctx) {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, CANVAS_TEXTURE_SCALE, CANVAS_TEXTURE_SCALE);
-
-      const fontSize = Math.floor(CANVAS_TEXTURE_SCALE * 0.72);
-      ctx.font = `${fontSize}px ${EMOJI_FONT_STACK}`;
-      ctx.textBaseline = 'middle';
-      ctx.textAlign = 'center';
-
-      const emojiCode = String.fromCodePoint(...emoji.sequence);
-      const metrics = ctx.measureText(emojiCode);
-      let y = CANVAS_TEXTURE_SCALE / 2;
-      if (metrics.actualBoundingBoxAscent && metrics.actualBoundingBoxDescent) {
-        y = (CANVAS_TEXTURE_SCALE + metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
-      }
-      ctx.fillText(emojiCode, CANVAS_TEXTURE_SCALE / 2, y);
-    }
+    const canvas = this.emojiData.renderEmojiToCanvas(emoji, CANVAS_TEXTURE_SCALE, {
+      backgroundColor: '#ffffff',
+    });
 
     const texture = new CanvasTexture(canvas);
     texture.colorSpace = SRGBColorSpace;
@@ -292,54 +264,6 @@ export class TextureManagerService {
       id: emoji.desc,
       texture,
     };
-  }
-
-  private randomEmojiCodeList(emojiGroups: EmojiGroup[], playableTextureCount: number, rng?: PRNG): EmojiCode[] {
-    if (!emojiGroups.length) return [];
-    const groupInx = rng ? rng.nextInt(0, emojiGroups.length - 1) : MathUtils.randInt(0, emojiGroups.length - 1);
-    const emojiGroup = emojiGroups[groupInx];
-    this.store.updateEmojiGroup(emojiGroup.id);
-
-    if (isDevMode()) {
-      console.info('emoji group: ', emojiGroup.id);
-    }
-
-    const shuffledSubGroups = arrayShuffle(emojiGroup.subGroup, rng);
-    const subGroups = shuffledSubGroups.slice(0, 5);
-    this.store.updateEmojiSubGroups(subGroups.map((s) => s.id));
-
-    const emojiSequences = subGroups.flatMap((s) => s.codes);
-    return arrayShuffle(emojiSequences, rng).slice(0, playableTextureCount);
-  }
-
-  private async fetchEmojiData(): Promise<EmojiGroup[]> {
-    if (this._emojiDataCache) {
-      return this._emojiDataCache;
-    }
-    this._isEmojiLoading = true;
-    try {
-      if (typeof fetch === 'undefined') {
-        return [];
-      }
-      const response = await fetch('assets/emoji-data.json');
-      if (!response.ok) {
-        throw new Error(`Failed to load emoji data: ${response.statusText}`);
-      }
-      const data: EmojiDataPayload | EmojiGroup[] = await response.json();
-      const groups: EmojiGroup[] = Array.isArray(data) ? data : data.groups;
-
-      if (this._maxSupportedEmojiVersion === null) {
-        this._maxSupportedEmojiVersion = detectMaxSupportedEmojiVersion(this.document);
-        if (isDevMode()) {
-          console.info(`Detected max supported Emoji version: E${this._maxSupportedEmojiVersion}`);
-        }
-      }
-
-      this._emojiDataCache = filterSupportedEmojis(groups, this._maxSupportedEmojiVersion);
-      return this._emojiDataCache;
-    } finally {
-      this._isEmojiLoading = false;
-    }
   }
 
   private setTextureWrapping(texture: Texture, isBumpMap = false): void {

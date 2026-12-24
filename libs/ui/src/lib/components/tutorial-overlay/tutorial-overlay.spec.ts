@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { HintsManagerService, InteractionManagerService, TutorialType } from '@rikkle/graphics';
 import { TutorialOverlay } from './tutorial-overlay';
 import { vi } from 'vitest';
-import { StorageService, provideTranslocoTesting } from '@rikkle/shared';
+import { StorageService, provideTranslocoTesting } from '@web-games/shared';
 
 describe('TutorialOverlay', () => {
   let component: TutorialOverlay;

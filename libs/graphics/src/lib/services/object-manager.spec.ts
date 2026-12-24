@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
 import { ObjectManagerService } from './object-manager';
-import { provideTranslocoTesting } from '@rikkle/shared';
+import { provideTranslocoTesting } from '@web-games/shared';
 
 describe('ObjectManagerService', () => {
   let service: ObjectManagerService;

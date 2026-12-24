@@ -9,7 +9,7 @@ import {
   SOCIAL_TEXT_LEVEL_COMPLETE_KEYS,
   SOCIAL_TEXT_SCORE_KEYS,
 } from '@rikkle/engine';
-import { LanguageService } from '@rikkle/shared';
+import { LanguageService, WebShareService } from '@web-games/shared';
 import { ScoringManagerService } from './scoring-manager';
 
 @Injectable({
@@ -18,6 +18,7 @@ import { ScoringManagerService } from './scoring-manager';
 export class ShareManagerService {
   private scoringManager = inject(ScoringManagerService);
   private languageService = inject(LanguageService);
+  private webShare = inject(WebShareService);
   private document = inject(DOCUMENT);
 
   private _screenShotRequested = false;
@@ -59,8 +60,7 @@ export class ShareManagerService {
 
   public CanShare(): Observable<boolean> {
     return new Observable((observer) => {
-      const canShare = typeof window !== 'undefined' && ('share' in navigator || 'clipboard' in navigator);
-      observer.next(canShare);
+      observer.next(this.webShare.canShare());
       observer.complete();
     });
   }
@@ -109,22 +109,22 @@ export class ShareManagerService {
 
   private loadRikkleLogo(): Observable<void> {
     return new Observable((observer) => {
-      if (!this._rikkleLogo) {
-        this._rikkleLogo = new Image();
-        this._rikkleLogo.onload = (onloadEvent: Event) => {
-          this._rikkleLogo = onloadEvent.target as HTMLImageElement;
-          observer.next();
-          observer.complete();
-        };
-        this._rikkleLogo.onerror = () => {
-          observer.error();
-          observer.complete();
-        };
-        this._rikkleLogo.src = 'assets/rikkle-logo-2026.webp';
-      } else {
+      if (this._rikkleLogo) {
         observer.next();
         observer.complete();
+        return;
       }
+      this.webShare
+        .loadImage('assets/rikkle-logo-2026.webp')
+        .then((img) => {
+          this._rikkleLogo = img;
+          observer.next();
+          observer.complete();
+        })
+        .catch((err) => {
+          observer.error(err);
+          observer.complete();
+        });
     });
   }
 
@@ -509,10 +509,7 @@ export class ShareManagerService {
 
   private async startShare(screenShotDataUrl: string, customText?: string): Promise<void> {
     try {
-      const res = await fetch(screenShotDataUrl);
-      const blob = await res.blob();
       const fileName = SHARE_FILE_NAME || 'rikkle-screen-shot.png';
-      const file = new File([blob], fileName, { type: 'image/png' });
 
       const scoreFormatted = this.languageService.formatNumber(this.scoringManager.Score);
       const scoreKey = SOCIAL_TEXT_SCORE_KEYS[Math.floor(Math.random() * SOCIAL_TEXT_SCORE_KEYS.length)];
@@ -527,33 +524,21 @@ export class ShareManagerService {
             })
           : this.languageService.translate(defaultKey, { url: SHARE_URL }));
 
-      const shareData: ShareData = {
-        title: this.languageService.translate('SHARE.SOCIAL_TITLE'),
-        text: shareText,
-        url: SHARE_URL,
-      };
-
       this.ShareInitiated.next();
 
-      if (typeof navigator !== 'undefined' && navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ ...shareData, files: [file] });
-      } else if (typeof navigator !== 'undefined' && navigator.clipboard && window.ClipboardItem) {
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      } else {
-        this.triggerDownload(screenShotDataUrl);
-      }
+      await this.webShare.shareImageDataUrl(
+        screenShotDataUrl,
+        {
+          fileName,
+          title: this.languageService.translate('SHARE.SOCIAL_TITLE'),
+          text: shareText,
+          url: SHARE_URL,
+        },
+        this.document,
+      );
     } catch (err) {
       console.warn('Share error or cancellation:', err);
       this.ShareFailed.next();
     }
-  }
-
-  private triggerDownload(dataUrl: string): void {
-    const a = this.document.createElement('a');
-    a.download = SHARE_FILE_NAME || 'rikkle-screen-shot.png';
-    a.href = dataUrl;
-    this.document.body.appendChild(a);
-    a.click();
-    this.document.body.removeChild(a);
   }
 }
