@@ -1,0 +1,53 @@
+<div class="splash-content">
+  <div class="splash-items">
+    @for (item of splashItems; track $index) {
+      <div
+        class="splash-item"
+        [class.safari-veritical-fix]="isIOS"
+        [class.splash-item__time-bonus]="item.splashType === splashType.TimeBonus"
+        [class.splash-item__super-time-bonus]="item.splashType === splashType.SuperTimeBonus"
+        [class.splash-item__match-length-bonus]="item.splashType === splashType.MatchLengthBonus"
+        [class.splash-item__cascade]="item.splashType === splashType.CascadeBonus"
+        [class.splash-item__hint]="item.splashType === splashType.HintLoss"
+        [class.splash-item__no-more-matches]="item.splashType === splashType.NoMoreMoves"
+        [class.splash-item__level-complete]="item.splashType === splashType.LevelComplete"
+      >
+        <div>
+          @switch (item.splashType) {
+            @case (splashType.TimeBonus) {
+              <span>Fast<br />match!</span>
+            }
+            @case (splashType.SuperTimeBonus) {
+              <span>Super<br />fast<br />match!</span>
+            }
+            @case (splashType.MatchLengthBonus) {
+              <span>Long<br />Match<br />Series!</span>
+            }
+            @case (splashType.CascadeBonus) {
+              <span>Cascading<br />matches!</span>
+            }
+            @case (splashType.HintLoss) {
+              <span>Hint<br />taken!</span>
+            }
+            @case (splashType.NoMoreMoves) {
+              <span>No moves;<br />Reshuffling!</span>
+            }
+            @case (splashType.LevelComplete) {
+              <span>Level<br />Complete!</span>
+            }
+          }
+        </div>
+        @if (item?.scoreValue) {
+          <div>
+            @if (item.splashType === splashType.HintLoss) {
+              <span>-</span>
+            } @else {
+              +
+            }
+            <span>{{ item.scoreValue }}</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>
