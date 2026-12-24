@@ -2,10 +2,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { UserSettings } from './user-settings';
 import { MatDialogRef } from '@angular/material/dialog';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { HapticsManagerService } from '@rikkle/shared';
+import { HapticsManagerService } from '@web-games/shared';
 import { AudioType } from '@rikkle/audio';
 import { AudioManagerService } from '@rikkle/audio';
-import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@rikkle/shared';
+import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@web-games/shared';
 import { HintsManagerService } from '@rikkle/graphics';
 
 describe('UserSettings', () => {

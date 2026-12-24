@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { PerspectiveCamera, WebGLRenderer } from 'three';
 import { vi } from 'vitest';
 
-import { provideTranslocoTesting } from '@rikkle/shared';
+import { provideTranslocoTesting } from '@web-games/shared';
 import { InteractionManagerService } from './interaction-manager';
 import { ObjectManagerService } from './object-manager';
 import { PostProcessingManagerService } from './post-processing-manager';

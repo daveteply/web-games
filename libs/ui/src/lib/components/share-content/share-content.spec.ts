@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Subject, of } from 'rxjs';
 import { ShareManagerService } from '@rikkle/graphics';
-import { AnalyticsManagerService, provideTranslocoTesting } from '@rikkle/shared';
+import { AnalyticsManagerService, provideTranslocoTesting } from '@web-games/shared';
 import { ShareContent } from './share-content';
 
 describe('ShareContent', () => {

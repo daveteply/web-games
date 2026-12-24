@@ -1,8 +1,13 @@
-export interface ColorSchemeData {
+export interface ColorSchemeMeta {
+  name?: string;
+  emoji?: string;
+  colors: string[];
+}
+
+export interface ColorSchemeData extends ColorSchemeMeta {
   id: number;
   name: string;
   emoji: string;
-  colors: string[];
 }
 
 /**

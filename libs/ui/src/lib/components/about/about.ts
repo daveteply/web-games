@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { ColorSchemeMeta, EmojiInfo, GameStateStore } from '@rikkle/state';
-import { AnalyticsEventType, AnalyticsManagerService } from '@rikkle/shared';
+import { AnalyticsEventType, AnalyticsManagerService } from '@web-games/shared';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 

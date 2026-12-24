@@ -3,7 +3,7 @@ import { vi } from 'vitest';
 
 import { About } from './about';
 import { GameStateStore } from '@rikkle/state';
-import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@rikkle/shared';
+import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@web-games/shared';
 
 describe('About', () => {
   let component: About;

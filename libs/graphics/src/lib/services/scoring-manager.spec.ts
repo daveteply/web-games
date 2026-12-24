@@ -9,7 +9,7 @@ import { GravityType } from '@rikkle/engine';
 import { LevelOrientationType } from '@rikkle/engine';
 
 import { AudioManagerService } from '@rikkle/audio';
-import { HapticsManagerService } from '@rikkle/shared';
+import { HapticsManagerService } from '@web-games/shared';
 
 class MockTextManagerService {
   ShowText = () => undefined;
@@ -40,7 +40,7 @@ class MockHapticsManagerService {
   PerfectMatchPulse = vi.fn();
 }
 
-import { provideTranslocoTesting } from '@rikkle/shared';
+import { provideTranslocoTesting } from '@web-games/shared';
 
 describe('ScoringManagerService', () => {
   let service: ScoringManagerService;

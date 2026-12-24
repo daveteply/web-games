@@ -5,13 +5,13 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatDividerModule } from '@angular/material/divider';
 
-import { AnalyticsEventType, AnalyticsManagerService } from '@rikkle/shared';
+import { AnalyticsEventType, AnalyticsManagerService } from '@web-games/shared';
 import { ShareManagerService } from '@rikkle/graphics';
-import { PwaInstallService } from '@rikkle/shared';
+import { PwaInstallService } from '@web-games/shared';
 import { UserSettings } from '../dialogs/components/user-settings/user-settings';
 import { InstallPwaDialog } from '../dialogs/components/install-pwa/install-pwa';
 import { About } from '../about/about';
-import { APP_VERSION } from '@rikkle/shared';
+import { APP_VERSION } from '@web-games/shared';
 
 import { TranslocoPipe } from '@jsverse/transloco';
 

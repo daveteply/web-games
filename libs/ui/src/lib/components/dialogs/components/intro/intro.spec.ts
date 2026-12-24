@@ -5,8 +5,8 @@ import { vi } from 'vitest';
 
 import { Intro } from './intro';
 import { UserSettings } from '../user-settings/user-settings';
-import { SaveGameService } from '@rikkle/graphics';
-import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@rikkle/shared';
+import { SaveGameService } from '@rikkle/state';
+import { AnalyticsEventType, AnalyticsManagerService, provideTranslocoTesting } from '@web-games/shared';
 
 describe('Intro', () => {
   let component: Intro;

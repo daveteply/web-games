@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
-import { HighScoreManagerService, provideTranslocoTesting } from '@rikkle/shared';
+import { HighScoreManagerService, provideTranslocoTesting } from '@web-games/shared';
 import { HighScores } from './high-scores';
 
 describe('HighScores', () => {

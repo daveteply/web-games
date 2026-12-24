@@ -5,7 +5,7 @@ import { mainTweenGroup } from '@rikkle/graphics';
 
 import { GameStateStore, EmojiInfo } from '@rikkle/state';
 import { MathUtils } from 'three';
-import { INTRO_DIALOG_COLORS } from '@rikkle/graphics';
+import { INTRO_DIALOG_COLORS } from '@web-games/shared';
 
 interface boxParticle {
   x: number;

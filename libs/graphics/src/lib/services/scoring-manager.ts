@@ -12,7 +12,7 @@ import { GameEngineService } from './game-engine';
 import { TextManagerService } from '../text/text-manager';
 import { GameStateStore } from '@rikkle/state';
 import { AudioManagerService } from '@rikkle/audio';
-import { HapticsManagerService } from '@rikkle/shared';
+import { HapticsManagerService } from '@web-games/shared';
 
 @Injectable({
   providedIn: 'root',

@@ -4,7 +4,7 @@ import { Texture } from 'three';
 import { MaterialManagerService } from './material-manager';
 import { LevelMaterialType } from '@rikkle/engine';
 import { GameTexture } from '../texture/game-texture';
-import { PRNG } from '@rikkle/shared';
+import { PRNG } from '@web-games/shared';
 
 describe('MaterialManagerService', () => {
   let service: MaterialManagerService;

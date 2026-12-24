@@ -10,12 +10,12 @@ import { AudioManagerService } from '@rikkle/audio';
 import { DialogAnimationService } from '../../services/dialog-animation';
 import { ObjectManagerService } from '@rikkle/graphics';
 import { TextureManagerService } from '@rikkle/graphics';
-import { SaveGameService } from '@rikkle/graphics';
-import { AnalyticsEventType, AnalyticsManagerService } from '@rikkle/shared';
+import { SaveGameService } from '@rikkle/state';
+import { AnalyticsEventType, AnalyticsManagerService } from '@web-games/shared';
 import { UserSettings } from '../user-settings/user-settings';
 import { HighScores } from '../../../high-scores/high-scores';
 import { ProgressBar } from '../../../progress-bar/progress-bar';
-import { APP_VERSION } from '@rikkle/shared';
+import { APP_VERSION } from '@web-games/shared';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({

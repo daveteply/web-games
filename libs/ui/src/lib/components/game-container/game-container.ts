@@ -22,9 +22,9 @@ import { GameEngineService } from '@rikkle/graphics';
 import { DialogNotifyService } from '../dialogs/services/dialog-notify';
 import { HintsManagerService } from '@rikkle/graphics';
 import { PostProcessingManagerService } from '@rikkle/graphics';
-import { SaveGameService } from '@rikkle/graphics';
+import { SaveGameService } from '@rikkle/state';
 import { ShareManagerService } from '@rikkle/graphics';
-import { AnalyticsEventType, AnalyticsManagerService, HighScoreManagerService, PRNG } from '@rikkle/shared';
+import { AnalyticsEventType, AnalyticsManagerService, HighScoreManagerService, PRNG } from '@web-games/shared';
 import { GameStateStore } from '@rikkle/state';
 
 import { MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';

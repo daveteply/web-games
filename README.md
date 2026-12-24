@@ -53,7 +53,7 @@ webgl-v1/
 For detailed architectural and API documentation for each domain, explore their respective guides:
 
 - 🎲 [**@rikkle/engine**](libs/engine/README.md): Pure TypeScript match-finding, gravity resolution, and rules engine (zero framework dependencies).
-- 🛠️ [**@rikkle/shared**](libs/shared/README.md): Deterministic PRNG (Mulberry32), i18n language service, persistent storage, telemetry, feature flags, and device sensor integrations.
+- 🛠️ [**@web-games/shared**](libs/shared/README.md): Deterministic PRNG (Mulberry32), i18n language service, persistent storage, telemetry, feature flags, and device sensor integrations.
 - 🎵 [**@rikkle/audio**](libs/audio/README.md): Native Web Audio API soundscape, tone generator, pitch escalations, and volume controls.
 - ⚡ [**@rikkle/state**](libs/state/README.md): Angular Signals reactive store managing score, progression, and game state transitions.
 - 🎨 [**@rikkle/graphics**](libs/graphics/README.md): Three.js WebGL scene, lighting model, post-processing shaders, victory card sharing, and procedural canvas textures.

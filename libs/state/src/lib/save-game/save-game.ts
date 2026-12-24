@@ -1,17 +1,17 @@
 import { Injectable, inject, isDevMode } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { STORAGE_SAVE_STATE } from '@rikkle/engine';
+import { LevelOrientationType, STORAGE_SAVE_STATE } from '@rikkle/engine';
+import { PRNG, SaveStateService } from '@web-games/shared';
 import { SaveGameData } from './save-game-types';
-import { LevelOrientationType } from '@rikkle/engine';
-import { StorageService } from '@rikkle/shared';
-import { PRNG } from '@rikkle/shared';
+
+const isValidSaveGameData = (data: SaveGameData): boolean => typeof data.level === 'number' && data.level > 0;
 
 @Injectable({
   providedIn: 'root',
 })
 export class SaveGameService {
-  private storageService = inject(StorageService);
+  private readonly saveState = inject(SaveStateService);
 
   private _savedGameData: SaveGameData | null = null;
   get SavedGameData(): SaveGameData | null {
@@ -20,8 +20,8 @@ export class SaveGameService {
 
   public HasSaveState(): Observable<boolean> {
     return new Observable((observer) => {
-      const savedData = this.storageService.getItem<SaveGameData>(STORAGE_SAVE_STATE);
-      if (savedData && typeof savedData.level === 'number' && savedData.level > 0) {
+      const savedData = this.saveState.load<SaveGameData>(STORAGE_SAVE_STATE, isValidSaveGameData);
+      if (savedData) {
         this._savedGameData = savedData;
         observer.next(true);
       } else {
@@ -34,7 +34,7 @@ export class SaveGameService {
 
   public GetSaveState(): SaveGameData | null {
     if (!this._savedGameData) {
-      this._savedGameData = this.storageService.getItem<SaveGameData>(STORAGE_SAVE_STATE);
+      this._savedGameData = this.saveState.load<SaveGameData>(STORAGE_SAVE_STATE);
     }
     return this._savedGameData;
   }
@@ -56,7 +56,7 @@ export class SaveGameService {
         orientation,
         updatedAt: Date.now(),
       };
-      this.storageService.setItem(STORAGE_SAVE_STATE, this._savedGameData);
+      this.saveState.save(STORAGE_SAVE_STATE, this._savedGameData);
       if (isDevMode()) {
         console.info(
           `Saved game checkpoint: Level ${level}, Score ${score}, Moves ${moves}, Seed ${levelSeed}, Orientation ${orientation}`,
@@ -69,7 +69,7 @@ export class SaveGameService {
 
   public ClearSaveState(): void {
     this._savedGameData = null;
-    this.storageService.removeItem(STORAGE_SAVE_STATE);
+    this.saveState.clear(STORAGE_SAVE_STATE);
     if (isDevMode()) {
       console.info('Cleared saved game state');
     }

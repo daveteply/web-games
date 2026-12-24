@@ -9,6 +9,18 @@ export interface EmojiCode {
   desc: string;
 }
 
+export interface EmojiInfoSequence {
+  sequence: number[];
+  desc: string;
+  emojiCode?: string;
+}
+
+export interface EmojiInfo {
+  group?: string;
+  subGroups?: string[];
+  emojiList?: EmojiInfoSequence[];
+}
+
 export interface EmojiSubGroup {
   id: string;
   codes: EmojiCode[];

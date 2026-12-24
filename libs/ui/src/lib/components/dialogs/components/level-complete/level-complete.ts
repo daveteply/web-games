@@ -23,7 +23,7 @@ import { AudioManagerService, AudioType } from '@rikkle/audio';
 import { ScoringManagerService, ShareManagerService, TextureManagerService } from '@rikkle/graphics';
 import { DialogNotifyService } from '../../services/dialog-notify';
 import { DialogAnimationService } from '../../services/dialog-animation';
-import { AnalyticsEventType, AnalyticsManagerService } from '@rikkle/shared';
+import { AnalyticsEventType, AnalyticsManagerService } from '@web-games/shared';
 import { UserSettings } from '../user-settings/user-settings';
 
 import { LEVEL_COMPLETE_HEADING_KEYS, LevelStats } from '@rikkle/engine';

@@ -4,7 +4,7 @@ import { Font, FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import { Group, LoadingManager, MathUtils, PerspectiveCamera, Scene, Vector3 } from 'three';
 import { SplashMotionStyle, SplashText, SplashTextOptions } from './splash-text';
 import { TextSplashEventType } from './text-splash-event-type';
-import { LanguageService } from '@rikkle/shared';
+import { LanguageService } from '@web-games/shared';
 
 @Injectable({
   providedIn: 'root',

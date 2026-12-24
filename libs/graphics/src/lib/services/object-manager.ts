@@ -24,7 +24,7 @@ import { AudioManagerService } from '@rikkle/audio';
 import { TextManagerService } from '../text/text-manager';
 import { GameEngineService } from './game-engine';
 import { PostProcessingManagerService } from './post-processing-manager';
-import { PRNG } from '@rikkle/shared';
+import { PRNG } from '@web-games/shared';
 
 @Injectable({
   providedIn: 'root',
