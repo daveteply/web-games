@@ -4,10 +4,16 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
+    cooldown:
+      default-days: 7
+      semver-patch-days: 3
+      semver-minor-days: 7
+      semver-major-days: 14
     groups:
       angular:
         patterns:
           - '@angular/*'
+          - 'angular-eslint'
       nx:
         patterns:
           - '@nx/*'
@@ -16,6 +22,19 @@ updates:
         patterns:
           - 'three'
           - '@types/three'
+      eslint:
+        patterns:
+          - 'eslint'
+          - '@eslint/js'
+          - 'typescript-eslint'
+      dependencies-minor-patch:
+        dependency-type: 'production'
+        update-types:
+          - 'minor'
+          - 'patch'
+        exclude-patterns:
+          - '@angular/*'
+          - 'three'
       devDependencies-minor-patch:
         dependency-type: 'development'
         update-types:
@@ -23,20 +42,29 @@ updates:
           - 'patch'
         exclude-patterns:
           - '@angular/*'
+          - 'angular-eslint'
           - '@nx/*'
-          - 'three'
+          - 'nx'
           - '@types/three'
+          - 'eslint'
+          - '@eslint/js'
+          - 'typescript-eslint'
           - 'typescript'
-          - '@types/node'
     ignore:
       # Keep TypeScript managed in lockstep with Angular & Nx
       - dependency-name: 'typescript'
-        update-types: ['version-update:semver-major']
+        update-types:
+          - 'version-update:semver-major'
+          - 'version-update:semver-minor'
       # Keep @types/node aligned with Node 22 LTS
       - dependency-name: '@types/node'
         versions: ['>=23.0.0']
-      # Keep ESLint on v9 until plugins support v10
-      - dependency-name: '@eslint/js'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'eslint'
-        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    groups:
+      github-actions:
+        patterns:
+          - '*'
