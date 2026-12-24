@@ -6,11 +6,21 @@
   "prefix": "wg",
   "tags": ["scope:shared", "type:ui"],
   "targets": {
+    "test-build": {
+      "executor": "@angular/build:library",
+      "options": {
+        "tsConfig": "libs/shared-ui/tsconfig.lib.json",
+        "inlineStyleLanguage": "scss",
+        "stylePreprocessorOptions": {
+          "includePaths": ["libs/shared-ui/src/lib/styles"]
+        }
+      }
+    },
     "test": {
       "executor": "@angular/build:unit-test",
       "options": {
         "tsConfig": "libs/shared-ui/tsconfig.spec.json",
-        "buildTarget": "rikkle:build:development"
+        "buildTarget": "shared-ui:test-build"
       }
     },
     "lint": {

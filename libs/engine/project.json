@@ -6,10 +6,9 @@
   "tags": ["scope:rikkle", "type:engine"],
   "targets": {
     "test": {
-      "executor": "@angular/build:unit-test",
+      "executor": "nx:run-commands",
       "options": {
-        "tsConfig": "libs/engine/tsconfig.spec.json",
-        "buildTarget": "rikkle:build:development"
+        "command": "vitest run --config libs/engine/vitest.config.mts"
       }
     },
     "lint": {

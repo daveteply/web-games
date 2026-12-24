@@ -23,7 +23,7 @@
       "@rikkle/graphics": ["./libs/graphics/src/index.ts"],
       "@rikkle/ui": ["./libs/ui/src/index.ts"]
     },
-    "strict": false,
+    "strict": true,
     "noUncheckedSideEffectImports": false,
     "types": ["*"]
   },

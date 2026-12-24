@@ -5,11 +5,18 @@
   "projectType": "library",
   "tags": ["scope:shared", "type:util"],
   "targets": {
+    "test-build": {
+      "executor": "@angular/build:library",
+      "options": {
+        "tsConfig": "libs/shared/tsconfig.lib.json",
+        "inlineStyleLanguage": "scss"
+      }
+    },
     "test": {
       "executor": "@angular/build:unit-test",
       "options": {
         "tsConfig": "libs/shared/tsconfig.spec.json",
-        "buildTarget": "rikkle:build:development"
+        "buildTarget": "shared:test-build"
       }
     },
     "lint": {

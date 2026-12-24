@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const sourceFile = path.join(__dirname, '../../apps/rikkle/public/assets/emoji-data.json');
+const sourceFile = path.join(__dirname, '../../libs/shared/assets/emoji-data.json');
 const targetFile = 'output.html';
 
 const targetLines = [];

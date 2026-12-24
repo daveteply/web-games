@@ -1,0 +1,62 @@
+name: Update Unicode Emoji Dataset
+
+on:
+  schedule:
+    # Run on the 1st of every month at 06:00 UTC
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-emoji:
+    name: Refresh Shared Unicode Emoji Dataset
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run emoji dataset updater
+        run: npm run update-emoji
+
+      - name: Format updated dataset
+        run: npx prettier --write libs/shared/assets/emoji-data.json
+
+      - name: Check for dataset changes
+        id: diff
+        run: |
+          if git diff --quiet libs/shared/assets/emoji-data.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open Pull Request if dataset changed
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="chore/update-emoji-data-$(date +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add libs/shared/assets/emoji-data.json
+          git commit -m "chore(emoji): update shared Unicode emoji dataset"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(emoji): update shared Unicode emoji dataset" \
+            --body "Automated monthly check detected an updated Unicode emoji dataset in \`libs/shared/assets/emoji-data.json\`."
