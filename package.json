@@ -45,7 +45,7 @@
     "@nx/eslint-plugin": "24.1.1",
     "@nx/js": "24.1.1",
     "@nx/playwright": "24.1.1",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.20.5",
     "@types/three": "^0.187.0",
     "angular-eslint": "22.8.0",
@@ -55,7 +55,7 @@
     "nx": "24.1.1",
     "prettier": "^3.10.3",
     "typescript": "~6.0.2",
-    "typescript-eslint": "8.75.0",
+    "typescript-eslint": "8.76.0",
     "vitest": "^5.1.2"
   },
   "overrides": {
