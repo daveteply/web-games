@@ -4,12 +4,15 @@
   "scripts": {
     "set-version": "node tools/set-version.js",
     "start": "node tools/set-version.js -- serve rikkle --host 0.0.0.0",
+    "start:winkdrop": "node tools/set-version.js -- serve winkdrop --host 0.0.0.0",
     "build": "node tools/set-version.js -- build rikkle",
+    "build:winkdrop": "node tools/set-version.js -- build winkdrop",
     "build:all": "nx run-many -t build",
     "watch": "nx build rikkle --watch --configuration development",
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",
     "e2e": "nx e2e rikkle-e2e",
+    "e2e:winkdrop": "nx e2e winkdrop-e2e",
     "e2e:all": "nx run-many -t e2e",
     "affected:lint": "nx affected -t lint",
     "affected:test": "nx affected -t test",
@@ -38,7 +41,8 @@
     "mixpanel-browser": "^2.87.0",
     "rxjs": "~7.8.0",
     "three": "^0.188.0",
-    "tslib": "^2.9.1"
+    "tslib": "^2.9.1",
+    "zone.js": "~0.15.1"
   },
   "devDependencies": {
     "@angular/build": "~22.3.2",
