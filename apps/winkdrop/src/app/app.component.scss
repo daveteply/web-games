@@ -7,10 +7,13 @@
 }
 
 wg-app-shell {
-  --wg-shell-bg: var(--wd-surface);
+  --wg-shell-bg: var(--wd-desktop-bg-base);
+  --wg-shell-bg-image: var(--wd-backdrop-image);
+  --wg-shell-bg-size: cover;
+  --wg-shell-bg-position: center;
   --wg-shell-desktop-bg-color: var(--wd-desktop-bg-base);
-  --wg-shell-desktop-bg-image: var(--wd-desktop-bg);
-  --wg-shell-stage-bg: var(--wd-surface);
+  --wg-shell-desktop-bg-image: var(--wd-backdrop-image);
+  --wg-shell-stage-bg: var(--wd-stage-wash);
 
   @media screen and (min-width: shared.$default-app-width) {
     --wg-shell-stage-shadow: var(--wd-stage-shadow);
@@ -23,7 +26,7 @@ wg-app-shell {
   display: flex;
   flex-direction: column;
   min-block-size: 0;
-  background-color: var(--wd-surface);
+  background: transparent;
   color: var(--wd-ink);
 }
 
@@ -32,11 +35,11 @@ wg-app-shell {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.25rem;
   min-block-size: 3.5rem;
   padding-block-start: max(0.5rem, env(safe-area-inset-top, 0px));
   padding-block-end: 0.5rem;
-  padding-inline: max(0.75rem, env(safe-area-inset-left, 0px)) max(0.75rem, env(safe-area-inset-right, 0px));
+  padding-inline: max(0.5rem, env(safe-area-inset-left, 0px)) max(0.5rem, env(safe-area-inset-right, 0px));
   background-color: var(--wd-surface-elevated);
   border-block-end: 1px solid var(--wd-border);
   box-sizing: border-box;
@@ -44,7 +47,7 @@ wg-app-shell {
   .home-link {
     background: none;
     border: none;
-    padding: 0.25rem 0.35rem;
+    padding: 0.2rem 0.25rem;
     margin: 0;
     border-radius: 0.75rem;
     color: inherit;
@@ -73,38 +76,48 @@ wg-app-shell {
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.1rem;
     flex-shrink: 0;
   }
 
   .header-actions .new-game-btn.mat-mdc-raised-button {
     border-radius: 999px;
-    padding-inline: clamp(0.65rem, 2.5vw, 0.95rem);
-    font-size: clamp(0.7rem, 0.65rem + 0.25vw, 0.82rem);
+    padding-inline: clamp(0.55rem, 2.2vw, 0.95rem);
+    min-inline-size: auto;
+    font-size: clamp(0.66rem, 0.6rem + 0.25vw, 0.82rem);
     font-weight: 700;
     white-space: nowrap;
     background-color: var(--wd-primary);
     color: #ffffff;
+    --mat-button-protected-container-color: var(--wd-primary);
+    --mat-button-protected-label-text-color: #ffffff;
+    --mdc-protected-button-container-color: var(--wd-primary);
     --mdc-protected-button-label-text-color: #ffffff;
-    --mat-protected-button-label-text-color: #ffffff;
-    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.22);
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.24);
 
     &:disabled {
       background-color: var(--wd-border);
       color: var(--wd-ink-muted);
-      --mdc-protected-button-label-text-color: var(--wd-ink-muted);
-      --mat-protected-button-label-text-color: var(--wd-ink-muted);
+      --mat-button-protected-disabled-container-color: var(--wd-border);
+      --mat-button-protected-disabled-label-text-color: var(--wd-ink-muted);
+      --mdc-protected-button-disabled-container-color: var(--wd-border);
+      --mdc-protected-button-disabled-label-text-color: var(--wd-ink-muted);
       box-shadow: none;
     }
   }
 
+  .theme-toggle,
   .audio-toggle {
     color: var(--wd-ink);
+    --mat-icon-button-icon-color: var(--wd-ink);
+    --mdc-icon-button-icon-color: var(--wd-ink);
     border-radius: 999px;
 
     &:hover {
       background-color: var(--wd-primary-soft);
       color: var(--wd-primary);
+      --mat-icon-button-icon-color: var(--wd-primary);
+      --mdc-icon-button-icon-color: var(--wd-primary);
     }
   }
 }

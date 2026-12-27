@@ -1,34 +1,194 @@
+@use '@angular/material' as mat;
 @use './style-fonts';
 
+html {
+  block-size: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$rose-palette,
+      ),
+      typography: Orbitron,
+      density: 0,
+    )
+  );
+}
+
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  /* Winkdrop semantic light palette tokens */
-  --wd-surface: #fffdf9;
-  --wd-surface-elevated: #ffffff;
-  --wd-surface-subtle: #f5f3ff;
-  --wd-border: #e5e7eb;
-  --wd-border-strong: #cbd5e1;
-  --wd-ink: #1e293b;
-  --wd-ink-muted: #64748b;
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
 
-  --wd-primary: #4f46e5;
-  --wd-primary-soft: #eef2ff;
-  --wd-accent: #f43f5e;
-  --wd-accent-soft: #fff1f2;
-  --wd-amber: #f59e0b;
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
 
-  --wd-tile-bg: #ffffff;
-  --wd-tile-border: #dbeafe;
+  /* Light & Midnight Slate (Dark) raw color pairs */
+  --wd-surface-light: #fffdf9;
+  --wd-surface-dark: #0f172a;
+  --wd-surface-elevated-light: #ffffff;
+  --wd-surface-elevated-dark: #1e293b;
+  --wd-surface-subtle-light: #f5f3ff;
+  --wd-surface-subtle-dark: #1e293b;
+  --wd-border-light: #e5e7eb;
+  --wd-border-dark: #334155;
+  --wd-border-strong-light: #cbd5e1;
+  --wd-border-strong-dark: #475569;
+  --wd-ink-light: #1e293b;
+  --wd-ink-dark: #f8fafc;
+  --wd-ink-muted-light: #64748b;
+  --wd-ink-muted-dark: #94a3b8;
+
+  --wd-primary-light: #4f46e5;
+  --wd-primary-dark: #818cf8;
+  --wd-primary-soft-light: #eef2ff;
+  --wd-primary-soft-dark: rgba(129, 140, 248, 0.16);
+  --wd-accent-light: #f43f5e;
+  --wd-accent-dark: #fb7185;
+  --wd-accent-soft-light: #fff1f2;
+  --wd-accent-soft-dark: rgba(251, 113, 133, 0.16);
+  --wd-amber-light: #f59e0b;
+  --wd-amber-dark: #fbbf24;
+  --wd-amber-soft-light: #fffbeb;
+  --wd-amber-soft-dark: rgba(251, 191, 36, 0.14);
+  --wd-amber-border-light: #fde68a;
+  --wd-amber-border-dark: rgba(251, 191, 36, 0.36);
+
+  --wd-tile-bg-light: #ffffff;
+  --wd-tile-bg-dark: #1e293b;
+  --wd-tile-border-light: #dbeafe;
+  --wd-tile-border-dark: #334155;
+  --wd-board-bg-light: rgba(245, 243, 255, 0.84);
+  --wd-board-bg-dark: rgba(19, 28, 49, 0.86);
+  --wd-board-border-light: #e0e7ff;
+  --wd-board-border-dark: #334155;
+  --wd-desktop-bg-base-light: #eef2ff;
+  --wd-desktop-bg-base-dark: #0b1120;
+
+  /* Default (light) fallback for browsers without light-dark() */
+  --wd-surface: var(--wd-surface-light);
+  --wd-surface-elevated: var(--wd-surface-elevated-light);
+  --wd-surface-subtle: var(--wd-surface-subtle-light);
+  --wd-border: var(--wd-border-light);
+  --wd-border-strong: var(--wd-border-strong-light);
+  --wd-ink: var(--wd-ink-light);
+  --wd-ink-muted: var(--wd-ink-muted-light);
+  --wd-primary: var(--wd-primary-light);
+  --wd-primary-soft: var(--wd-primary-soft-light);
+  --wd-accent: var(--wd-accent-light);
+  --wd-accent-soft: var(--wd-accent-soft-light);
+  --wd-amber: var(--wd-amber-light);
+  --wd-amber-soft: var(--wd-amber-soft-light);
+  --wd-amber-border: var(--wd-amber-border-light);
+  --wd-tile-bg: var(--wd-tile-bg-light);
+  --wd-tile-border: var(--wd-tile-border-light);
+  --wd-board-bg: var(--wd-board-bg-light);
+  --wd-board-border: var(--wd-board-border-light);
+  --wd-desktop-bg-base: var(--wd-desktop-bg-base-light);
+
+  @media (prefers-color-scheme: dark) {
+    --wd-surface: var(--wd-surface-dark);
+    --wd-surface-elevated: var(--wd-surface-elevated-dark);
+    --wd-surface-subtle: var(--wd-surface-subtle-dark);
+    --wd-border: var(--wd-border-dark);
+    --wd-border-strong: var(--wd-border-strong-dark);
+    --wd-ink: var(--wd-ink-dark);
+    --wd-ink-muted: var(--wd-ink-muted-dark);
+    --wd-primary: var(--wd-primary-dark);
+    --wd-primary-soft: var(--wd-primary-soft-dark);
+    --wd-accent: var(--wd-accent-dark);
+    --wd-accent-soft: var(--wd-accent-soft-dark);
+    --wd-amber: var(--wd-amber-dark);
+    --wd-amber-soft: var(--wd-amber-soft-dark);
+    --wd-amber-border: var(--wd-amber-border-dark);
+    --wd-tile-bg: var(--wd-tile-bg-dark);
+    --wd-tile-border: var(--wd-tile-border-dark);
+    --wd-board-bg: var(--wd-board-bg-dark);
+    --wd-board-border: var(--wd-board-border-dark);
+    --wd-desktop-bg-base: var(--wd-desktop-bg-base-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --wd-surface: light-dark(var(--wd-surface-light), var(--wd-surface-dark));
+    --wd-surface-elevated: light-dark(var(--wd-surface-elevated-light), var(--wd-surface-elevated-dark));
+    --wd-surface-subtle: light-dark(var(--wd-surface-subtle-light), var(--wd-surface-subtle-dark));
+    --wd-border: light-dark(var(--wd-border-light), var(--wd-border-dark));
+    --wd-border-strong: light-dark(var(--wd-border-strong-light), var(--wd-border-strong-dark));
+    --wd-ink: light-dark(var(--wd-ink-light), var(--wd-ink-dark));
+    --wd-ink-muted: light-dark(var(--wd-ink-muted-light), var(--wd-ink-muted-dark));
+    --wd-primary: light-dark(var(--wd-primary-light), var(--wd-primary-dark));
+    --wd-primary-soft: light-dark(var(--wd-primary-soft-light), var(--wd-primary-soft-dark));
+    --wd-accent: light-dark(var(--wd-accent-light), var(--wd-accent-dark));
+    --wd-accent-soft: light-dark(var(--wd-accent-soft-light), var(--wd-accent-soft-dark));
+    --wd-amber: light-dark(var(--wd-amber-light), var(--wd-amber-dark));
+    --wd-amber-soft: light-dark(var(--wd-amber-soft-light), var(--wd-amber-soft-dark));
+    --wd-amber-border: light-dark(var(--wd-amber-border-light), var(--wd-amber-border-dark));
+    --wd-tile-bg: light-dark(var(--wd-tile-bg-light), var(--wd-tile-bg-dark));
+    --wd-tile-border: light-dark(var(--wd-tile-border-light), var(--wd-tile-border-dark));
+    --wd-board-bg: light-dark(var(--wd-board-bg-light), var(--wd-board-bg-dark));
+    --wd-board-border: light-dark(var(--wd-board-border-light), var(--wd-board-border-dark));
+    --wd-desktop-bg-base: light-dark(var(--wd-desktop-bg-base-light), var(--wd-desktop-bg-base-dark));
+  }
+
+  /* Non-color tokens (backdrops, shadows, edge-feathered stage wash) */
+  --wd-backdrop-image: url('/assets/desktop-backer.jpg');
+  --wd-stage-wash: linear-gradient(
+    90deg,
+    rgba(255, 253, 249, 0.3) 0%,
+    rgba(255, 253, 249, 0.8) 14%,
+    rgba(255, 253, 249, 0.86) 50%,
+    rgba(255, 253, 249, 0.8) 86%,
+    rgba(255, 253, 249, 0.3) 100%
+  );
+  --wd-stage-shadow: 0 12px 40px rgba(30, 41, 59, 0.14);
+  --wd-card-shadow: 0 8px 28px rgba(79, 70, 229, 0.1);
   --wd-tile-shadow: 0 2px 6px rgba(30, 41, 59, 0.08), inset 0 -2px 0 rgba(79, 70, 229, 0.08);
-  --wd-board-bg: #f5f3ff;
-  --wd-board-border: #e0e7ff;
-
-  --wd-desktop-bg-base: #eef2ff;
-  --wd-desktop-bg: linear-gradient(145deg, #eef2ff 0%, #fdf2f8 52%, #fff7ed 100%);
-  --wd-stage-shadow: 0 12px 40px rgba(30, 41, 59, 0.12);
+  --wd-board-inset-shadow: inset 0 2px 6px rgba(79, 70, 229, 0.06);
+  --wd-mixkit-badge-bg: transparent;
+  --wd-mixkit-badge-pad: 0;
 
   --wd-target-size: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) {
+    --wd-backdrop-image: url('/assets/desktop-backer-dm.jpg');
+    --wd-stage-wash: linear-gradient(
+      90deg,
+      rgba(15, 23, 42, 0.3) 0%,
+      rgba(15, 23, 42, 0.8) 14%,
+      rgba(15, 23, 42, 0.86) 50%,
+      rgba(15, 23, 42, 0.8) 86%,
+      rgba(15, 23, 42, 0.3) 100%
+    );
+    --wd-stage-shadow: 0 12px 44px rgba(2, 6, 23, 0.55);
+    --wd-card-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+    --wd-tile-shadow: 0 2px 8px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --wd-board-inset-shadow: inset 0 2px 8px rgba(2, 6, 23, 0.45);
+    --wd-mixkit-badge-bg: rgba(248, 250, 252, 0.92);
+    --wd-mixkit-badge-pad: 0.35rem 0.65rem;
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  --wd-backdrop-image: url('/assets/desktop-backer-dm.jpg');
+  --wd-stage-wash: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.3) 0%,
+    rgba(15, 23, 42, 0.8) 14%,
+    rgba(15, 23, 42, 0.86) 50%,
+    rgba(15, 23, 42, 0.8) 86%,
+    rgba(15, 23, 42, 0.3) 100%
+  );
+  --wd-stage-shadow: 0 12px 44px rgba(2, 6, 23, 0.55);
+  --wd-card-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+  --wd-tile-shadow: 0 2px 8px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --wd-board-inset-shadow: inset 0 2px 8px rgba(2, 6, 23, 0.45);
+  --wd-mixkit-badge-bg: rgba(248, 250, 252, 0.92);
+  --wd-mixkit-badge-pad: 0.35rem 0.65rem;
 }
 
 @media (pointer: coarse) {
@@ -37,10 +197,10 @@
   }
 }
 
-html,
 body {
   block-size: 100%;
   margin: 0;
+  font-family: 'Orbitron', sans-serif;
   background-color: var(--wd-surface);
   color: var(--wd-ink);
   overflow-wrap: break-word;
@@ -59,4 +219,12 @@ p {
 :where(button, [role='button']) {
   min-block-size: var(--wd-target-size);
   min-inline-size: var(--wd-target-size);
+}
+
+/* Material 3 Dialog harmonization */
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  background-color: var(--wd-surface-elevated);
+  color: var(--wd-ink);
+  border: 1px solid var(--wd-border);
+  border-radius: 1.25rem;
 }

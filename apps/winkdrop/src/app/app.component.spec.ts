@@ -3,6 +3,7 @@ import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dial
 import { Router, RouterModule } from '@angular/router';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
+import { ColorSchemeService } from '@web-games/shared';
 import { AppComponent } from './app.component';
 import { APP_TITLE } from './constants';
 import { AudioService } from './services/audio.service';
@@ -26,8 +27,19 @@ describe('AppComponent', () => {
     expect(compiled.querySelector('wg-app-shell')).toBeTruthy();
     expect(compiled.querySelector('button.home-link')).toBeTruthy();
     expect(compiled.querySelector('wd-brand-mark')).toBeTruthy();
+    expect(compiled.querySelector('button.theme-toggle')).toBeTruthy();
     expect(compiled.querySelector('button.audio-toggle')).toBeTruthy();
     expect(compiled.querySelector('button.new-game-btn')).toBeNull();
+  });
+
+  it('should toggle color scheme through ColorSchemeService', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    const colorScheme = TestBed.inject(ColorSchemeService);
+    const toggleSpy = vi.spyOn(colorScheme, 'toggle');
+
+    app.toggleColorScheme();
+    expect(toggleSpy).toHaveBeenCalledTimes(1);
   });
 
   it('should show New Game button in header on /game and dispatch through GameControlService', () => {

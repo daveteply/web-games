@@ -13,14 +13,18 @@ wg-app-shell {
     grid-template-columns: 0 minmax(0, 1fr) 0;
     overflow: clip;
     background-color: var(--wg-shell-bg, transparent);
+    background-image: var(--wg-shell-bg-image, none);
+    background-size: var(--wg-shell-bg-size, cover);
+    background-position: var(--wg-shell-bg-position, center);
+    background-repeat: var(--wg-shell-bg-repeat, no-repeat);
 
     @media screen and (min-width: $default-app-width) {
       grid-template-columns: 1fr minmax(0, var(--wg-shell-max-width, #{$default-app-width})) 1fr;
       background-color: var(--wg-shell-desktop-bg-color, var(--wg-shell-bg, transparent));
-      background-image: var(--wg-shell-desktop-bg-image, none);
-      background-size: var(--wg-shell-desktop-bg-size, cover);
-      background-position: var(--wg-shell-desktop-bg-position, center);
-      background-repeat: var(--wg-shell-desktop-bg-repeat, no-repeat);
+      background-image: var(--wg-shell-desktop-bg-image, var(--wg-shell-bg-image, none));
+      background-size: var(--wg-shell-desktop-bg-size, var(--wg-shell-bg-size, cover));
+      background-position: var(--wg-shell-desktop-bg-position, var(--wg-shell-bg-position, center));
+      background-repeat: var(--wg-shell-desktop-bg-repeat, var(--wg-shell-bg-repeat, no-repeat));
     }
   }
 

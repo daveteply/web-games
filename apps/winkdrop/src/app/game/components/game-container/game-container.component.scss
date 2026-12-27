@@ -12,7 +12,7 @@
   min-block-size: 0;
   display: flex;
   flex-direction: column;
-  background-color: var(--wd-surface);
+  background: transparent;
 
   .controls {
     flex: 0 0 auto;
@@ -69,12 +69,16 @@
 
       .hint-btn {
         color: var(--wd-amber);
-        background-color: #fffbeb;
-        border: 1px solid #fde68a;
+        --mat-icon-button-icon-color: var(--wd-amber);
+        --mdc-icon-button-icon-color: var(--wd-amber);
+        background-color: var(--wd-amber-soft);
+        border: 1px solid var(--wd-amber-border);
         border-radius: 999px;
 
         &:disabled {
           color: var(--wd-border-strong);
+          --mat-icon-button-disabled-icon-color: var(--wd-border-strong);
+          --mdc-icon-button-disabled-icon-color: var(--wd-border-strong);
           background-color: var(--wd-surface-subtle);
           border-color: var(--wd-border);
         }
@@ -114,6 +118,8 @@
         overflow: clip;
         --mat-progress-bar-track-height: 0.7rem;
         --mat-progress-bar-active-indicator-height: 0.7rem;
+        --mat-progress-bar-active-indicator-color: var(--wd-accent);
+        --mat-progress-bar-track-color: var(--wd-primary-soft);
         --mdc-linear-progress-track-height: 0.7rem;
         --mdc-linear-progress-active-indicator-height: 0.7rem;
         --mdc-linear-progress-active-indicator-color: var(--wd-accent);

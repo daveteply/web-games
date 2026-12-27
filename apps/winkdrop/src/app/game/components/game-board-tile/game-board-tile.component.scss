@@ -40,7 +40,7 @@
       margin-top 500ms;
 
     &__disabled {
-      filter: blur(1.5px) grayscale(45%) brightness(0.88);
+      filter: blur(1.5px) grayscale(45%) opacity(0.75);
     }
 
     &__slide-down {
