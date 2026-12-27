@@ -1,13 +1,3 @@
-@use '@angular/material' as mat;
-
-$rcl-typography: mat.m2-define-typography-config(
-  $font-family: 'Orbitron',
-);
-
-@include mat.elevation-classes();
-@include mat.app-background();
-@include mat.all-component-typographies($rcl-typography);
-
 @font-face {
   font-family: 'Orbitron';
   src:

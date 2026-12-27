@@ -34,10 +34,7 @@
             "output": ""
           }
         ],
-        "styles": [
-          "node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css",
-          "apps/winkdrop/src/styles.scss"
-        ],
+        "styles": ["apps/winkdrop/src/styles.scss"],
         "stylePreprocessorOptions": {
           "includePaths": ["libs/shared-ui/src/lib/styles"]
         }

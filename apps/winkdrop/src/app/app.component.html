@@ -21,6 +21,16 @@
         <button
           type="button"
           mat-icon-button
+          class="theme-toggle"
+          (click)="toggleColorScheme()"
+          [attr.aria-label]="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+        >
+          <mat-icon aria-hidden="true">{{ isDark ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        </button>
+
+        <button
+          type="button"
+          mat-icon-button
           class="audio-toggle"
           (click)="toggleAudio()"
           [attr.aria-label]="isMuted ? 'Unmute sound' : 'Mute sound'"

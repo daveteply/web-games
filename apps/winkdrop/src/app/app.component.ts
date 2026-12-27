@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterModule } from '@angular/router';
-import { AppVisibilityService } from '@web-games/shared';
+import { AppVisibilityService, ColorSchemeService } from '@web-games/shared';
 import { AppShell } from '@web-games/ui';
 import { BrandMarkComponent } from './components/brand-mark/brand-mark.component';
 import { ConfirmNavComponent } from './components/confirm-nav/confirm-nav.component';
@@ -25,6 +25,7 @@ export class AppComponent {
   private readonly router = inject(Router);
   private readonly dialog = inject(MatDialog);
   private readonly audioService = inject(AudioService);
+  private readonly colorSchemeService = inject(ColorSchemeService);
   private readonly gameControlService = inject(GameControlService);
   private readonly appVisibility = inject(AppVisibilityService);
   private readonly document = inject(DOCUMENT);
@@ -37,6 +38,10 @@ export class AppComponent {
     return this.audioService.isMuted;
   }
 
+  public get isDark(): boolean {
+    return this.colorSchemeService.isDark();
+  }
+
   public get isInGame(): boolean {
     return this.router.url.startsWith('/game');
   }
@@ -47,6 +52,10 @@ export class AppComponent {
 
   public startNewGame(): void {
     this.gameControlService.requestNewGame();
+  }
+
+  public toggleColorScheme(): void {
+    this.colorSchemeService.toggle();
   }
 
   @HostListener('document:visibilitychange')
