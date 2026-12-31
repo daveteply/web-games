@@ -41,11 +41,11 @@
     "@angular/router": "~22.3.4",
     "@jsverse/transloco": "^8.4.1",
     "@tweenjs/tween.js": "^25.0.0",
-    "mixpanel-browser": "^2.87.0",
+    "mixpanel-browser": "^2.88.0",
     "rxjs": "~7.8.0",
     "three": "^0.188.0",
     "tslib": "^2.9.1",
-    "zone.js": "~0.15.1"
+    "zone.js": "~0.16.4"
   },
   "devDependencies": {
     "@angular/build": "~22.3.2",
