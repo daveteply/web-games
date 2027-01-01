@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "unicodeVersion": "15.1",
-    "generatedAt": "2026-09-26",
-    "source": "https://unicode.org/Public/emoji/15.1/emoji-test.txt",
+    "unicodeVersion": "18.0",
+    "generatedAt": "2027-01-01",
+    "source": "https://unicode.org/Public/emoji/latest/emoji-test.txt",
     "groupCount": 8,
-    "totalEmojis": 3483
+    "totalEmojis": 3672
   },
   "groups": [
     {
@@ -78,6 +78,12 @@
               "version": "E14.0",
               "versionNum": 14,
               "desc": "melting face"
+            },
+            {
+              "sequence": [129771],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "cracking face"
             },
             {
               "sequence": [128521],
@@ -379,6 +385,12 @@
               "version": "E1.0",
               "versionNum": 1,
               "desc": "sleeping face"
+            },
+            {
+              "sequence": [129769],
+              "version": "E16.0",
+              "versionNum": 16,
+              "desc": "face with bags under eyes"
             }
           ]
         },
@@ -561,6 +573,12 @@
               "version": "E0.6",
               "versionNum": 0.6,
               "desc": "flushed face"
+            },
+            {
+              "sequence": [129770],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "distorted face"
             },
             {
               "sequence": [129402],
@@ -1029,6 +1047,12 @@
               "version": "E0.6",
               "versionNum": 0.6,
               "desc": "anger symbol"
+            },
+            {
+              "sequence": [129775],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "fight cloud"
             },
             {
               "sequence": [128165],
@@ -2128,6 +2152,78 @@
               "version": "E1.0",
               "versionNum": 1,
               "desc": "thumbs down: dark skin tone"
+            },
+            {
+              "sequence": [129785],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "leftwards thumb sign"
+            },
+            {
+              "sequence": [129785, 127995],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "leftwards thumb sign: light skin tone"
+            },
+            {
+              "sequence": [129785, 127996],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "leftwards thumb sign: medium-light skin tone"
+            },
+            {
+              "sequence": [129785, 127997],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "leftwards thumb sign: medium skin tone"
+            },
+            {
+              "sequence": [129785, 127998],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "leftwards thumb sign: medium-dark skin tone"
+            },
+            {
+              "sequence": [129785, 127999],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "leftwards thumb sign: dark skin tone"
+            },
+            {
+              "sequence": [129786],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "rightwards thumb sign"
+            },
+            {
+              "sequence": [129786, 127995],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "rightwards thumb sign: light skin tone"
+            },
+            {
+              "sequence": [129786, 127996],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "rightwards thumb sign: medium-light skin tone"
+            },
+            {
+              "sequence": [129786, 127997],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "rightwards thumb sign: medium skin tone"
+            },
+            {
+              "sequence": [129786, 127998],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "rightwards thumb sign: medium-dark skin tone"
+            },
+            {
+              "sequence": [129786, 127999],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "rightwards thumb sign: dark skin tone"
             },
             {
               "sequence": [9994],
@@ -8156,37 +8252,37 @@
               "sequence": [129489, 8205, 127876],
               "version": "E13.0",
               "versionNum": 13,
-              "desc": "mx claus"
+              "desc": "Mx Claus"
             },
             {
               "sequence": [129489, 127995, 8205, 127876],
               "version": "E13.0",
               "versionNum": 13,
-              "desc": "mx claus: light skin tone"
+              "desc": "Mx Claus: light skin tone"
             },
             {
               "sequence": [129489, 127996, 8205, 127876],
               "version": "E13.0",
               "versionNum": 13,
-              "desc": "mx claus: medium-light skin tone"
+              "desc": "Mx Claus: medium-light skin tone"
             },
             {
               "sequence": [129489, 127997, 8205, 127876],
               "version": "E13.0",
               "versionNum": 13,
-              "desc": "mx claus: medium skin tone"
+              "desc": "Mx Claus: medium skin tone"
             },
             {
               "sequence": [129489, 127998, 8205, 127876],
               "version": "E13.0",
               "versionNum": 13,
-              "desc": "mx claus: medium-dark skin tone"
+              "desc": "Mx Claus: medium-dark skin tone"
             },
             {
               "sequence": [129489, 127999, 8205, 127876],
               "version": "E13.0",
               "versionNum": 13,
-              "desc": "mx claus: dark skin tone"
+              "desc": "Mx Claus: dark skin tone"
             },
             {
               "sequence": [129464],
@@ -8979,6 +9075,12 @@
               "version": "E5.0",
               "versionNum": 5,
               "desc": "woman zombie"
+            },
+            {
+              "sequence": [129736],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "hairy creature"
             }
           ]
         },
@@ -10606,6 +10708,42 @@
               "desc": "man running facing right: dark skin tone"
             },
             {
+              "sequence": [129489, 8205, 129648],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "ballet dancer"
+            },
+            {
+              "sequence": [129489, 127995, 8205, 129648],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "ballet dancer: light skin tone"
+            },
+            {
+              "sequence": [129489, 127996, 8205, 129648],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "ballet dancer: medium-light skin tone"
+            },
+            {
+              "sequence": [129489, 127997, 8205, 129648],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "ballet dancer: medium skin tone"
+            },
+            {
+              "sequence": [129489, 127998, 8205, 129648],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "ballet dancer: medium-dark skin tone"
+            },
+            {
+              "sequence": [129489, 127999, 8205, 129648],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "ballet dancer: dark skin tone"
+            },
+            {
               "sequence": [128131],
               "version": "E0.6",
               "versionNum": 0.6,
@@ -10720,16 +10858,466 @@
               "desc": "people with bunny ears"
             },
             {
+              "sequence": [128111, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: light skin tone"
+            },
+            {
+              "sequence": [128111, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium-light skin tone"
+            },
+            {
+              "sequence": [128111, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium skin tone"
+            },
+            {
+              "sequence": [128111, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium-dark skin tone"
+            },
+            {
+              "sequence": [128111, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: dark skin tone"
+            },
+            {
               "sequence": [128111, 8205, 9794, 65039],
               "version": "E4.0",
               "versionNum": 4,
               "desc": "men with bunny ears"
             },
             {
+              "sequence": [128111, 127995, 8205, 9794, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: light skin tone"
+            },
+            {
+              "sequence": [128111, 127996, 8205, 9794, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium-light skin tone"
+            },
+            {
+              "sequence": [128111, 127997, 8205, 9794, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium skin tone"
+            },
+            {
+              "sequence": [128111, 127998, 8205, 9794, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium-dark skin tone"
+            },
+            {
+              "sequence": [128111, 127999, 8205, 9794, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: dark skin tone"
+            },
+            {
               "sequence": [128111, 8205, 9792, 65039],
               "version": "E4.0",
               "versionNum": 4,
               "desc": "women with bunny ears"
+            },
+            {
+              "sequence": [128111, 127995, 8205, 9792, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: light skin tone"
+            },
+            {
+              "sequence": [128111, 127996, 8205, 9792, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium-light skin tone"
+            },
+            {
+              "sequence": [128111, 127997, 8205, 9792, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium skin tone"
+            },
+            {
+              "sequence": [128111, 127998, 8205, 9792, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium-dark skin tone"
+            },
+            {
+              "sequence": [128111, 127999, 8205, 9792, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: dark skin tone"
+            },
+            {
+              "sequence": [129489, 127995, 8205, 128048, 8205, 129489, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: light skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [129489, 127995, 8205, 128048, 8205, 129489, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: light skin tone, medium skin tone"
+            },
+            {
+              "sequence": [129489, 127995, 8205, 128048, 8205, 129489, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: light skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [129489, 127995, 8205, 128048, 8205, 129489, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: light skin tone, dark skin tone"
+            },
+            {
+              "sequence": [129489, 127996, 8205, 128048, 8205, 129489, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium-light skin tone, light skin tone"
+            },
+            {
+              "sequence": [129489, 127996, 8205, 128048, 8205, 129489, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium-light skin tone, medium skin tone"
+            },
+            {
+              "sequence": [129489, 127996, 8205, 128048, 8205, 129489, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium-light skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [129489, 127996, 8205, 128048, 8205, 129489, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium-light skin tone, dark skin tone"
+            },
+            {
+              "sequence": [129489, 127997, 8205, 128048, 8205, 129489, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium skin tone, light skin tone"
+            },
+            {
+              "sequence": [129489, 127997, 8205, 128048, 8205, 129489, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [129489, 127997, 8205, 128048, 8205, 129489, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [129489, 127997, 8205, 128048, 8205, 129489, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium skin tone, dark skin tone"
+            },
+            {
+              "sequence": [129489, 127998, 8205, 128048, 8205, 129489, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium-dark skin tone, light skin tone"
+            },
+            {
+              "sequence": [129489, 127998, 8205, 128048, 8205, 129489, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium-dark skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [129489, 127998, 8205, 128048, 8205, 129489, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium-dark skin tone, medium skin tone"
+            },
+            {
+              "sequence": [129489, 127998, 8205, 128048, 8205, 129489, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: medium-dark skin tone, dark skin tone"
+            },
+            {
+              "sequence": [129489, 127999, 8205, 128048, 8205, 129489, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: dark skin tone, light skin tone"
+            },
+            {
+              "sequence": [129489, 127999, 8205, 128048, 8205, 129489, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: dark skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [129489, 127999, 8205, 128048, 8205, 129489, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: dark skin tone, medium skin tone"
+            },
+            {
+              "sequence": [129489, 127999, 8205, 128048, 8205, 129489, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people with bunny ears: dark skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128104, 127995, 8205, 128048, 8205, 128104, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: light skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128104, 127995, 8205, 128048, 8205, 128104, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: light skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128104, 127995, 8205, 128048, 8205, 128104, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: light skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128104, 127995, 8205, 128048, 8205, 128104, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: light skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128104, 127996, 8205, 128048, 8205, 128104, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium-light skin tone, light skin tone"
+            },
+            {
+              "sequence": [128104, 127996, 8205, 128048, 8205, 128104, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium-light skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128104, 127996, 8205, 128048, 8205, 128104, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium-light skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128104, 127996, 8205, 128048, 8205, 128104, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium-light skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128104, 127997, 8205, 128048, 8205, 128104, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium skin tone, light skin tone"
+            },
+            {
+              "sequence": [128104, 127997, 8205, 128048, 8205, 128104, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128104, 127997, 8205, 128048, 8205, 128104, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128104, 127997, 8205, 128048, 8205, 128104, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128104, 127998, 8205, 128048, 8205, 128104, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium-dark skin tone, light skin tone"
+            },
+            {
+              "sequence": [128104, 127998, 8205, 128048, 8205, 128104, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium-dark skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128104, 127998, 8205, 128048, 8205, 128104, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium-dark skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128104, 127998, 8205, 128048, 8205, 128104, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: medium-dark skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128104, 127999, 8205, 128048, 8205, 128104, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: dark skin tone, light skin tone"
+            },
+            {
+              "sequence": [128104, 127999, 8205, 128048, 8205, 128104, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: dark skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128104, 127999, 8205, 128048, 8205, 128104, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: dark skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128104, 127999, 8205, 128048, 8205, 128104, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men with bunny ears: dark skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128105, 127995, 8205, 128048, 8205, 128105, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: light skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128105, 127995, 8205, 128048, 8205, 128105, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: light skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128105, 127995, 8205, 128048, 8205, 128105, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: light skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128105, 127995, 8205, 128048, 8205, 128105, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: light skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128105, 127996, 8205, 128048, 8205, 128105, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium-light skin tone, light skin tone"
+            },
+            {
+              "sequence": [128105, 127996, 8205, 128048, 8205, 128105, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium-light skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128105, 127996, 8205, 128048, 8205, 128105, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium-light skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128105, 127996, 8205, 128048, 8205, 128105, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium-light skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128105, 127997, 8205, 128048, 8205, 128105, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium skin tone, light skin tone"
+            },
+            {
+              "sequence": [128105, 127997, 8205, 128048, 8205, 128105, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128105, 127997, 8205, 128048, 8205, 128105, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128105, 127997, 8205, 128048, 8205, 128105, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128105, 127998, 8205, 128048, 8205, 128105, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium-dark skin tone, light skin tone"
+            },
+            {
+              "sequence": [128105, 127998, 8205, 128048, 8205, 128105, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium-dark skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128105, 127998, 8205, 128048, 8205, 128105, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium-dark skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128105, 127998, 8205, 128048, 8205, 128105, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: medium-dark skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128105, 127999, 8205, 128048, 8205, 128105, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: dark skin tone, light skin tone"
+            },
+            {
+              "sequence": [128105, 127999, 8205, 128048, 8205, 128105, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: dark skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128105, 127999, 8205, 128048, 8205, 128105, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: dark skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128105, 127999, 8205, 128048, 8205, 128105, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women with bunny ears: dark skin tone, medium-dark skin tone"
             },
             {
               "sequence": [129494],
@@ -12015,16 +12603,466 @@
               "desc": "people wrestling"
             },
             {
+              "sequence": [129340, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: light skin tone"
+            },
+            {
+              "sequence": [129340, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium-light skin tone"
+            },
+            {
+              "sequence": [129340, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium skin tone"
+            },
+            {
+              "sequence": [129340, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium-dark skin tone"
+            },
+            {
+              "sequence": [129340, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: dark skin tone"
+            },
+            {
               "sequence": [129340, 8205, 9794, 65039],
               "version": "E4.0",
               "versionNum": 4,
               "desc": "men wrestling"
             },
             {
+              "sequence": [129340, 127995, 8205, 9794, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: light skin tone"
+            },
+            {
+              "sequence": [129340, 127996, 8205, 9794, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium-light skin tone"
+            },
+            {
+              "sequence": [129340, 127997, 8205, 9794, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium skin tone"
+            },
+            {
+              "sequence": [129340, 127998, 8205, 9794, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium-dark skin tone"
+            },
+            {
+              "sequence": [129340, 127999, 8205, 9794, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: dark skin tone"
+            },
+            {
               "sequence": [129340, 8205, 9792, 65039],
               "version": "E4.0",
               "versionNum": 4,
               "desc": "women wrestling"
+            },
+            {
+              "sequence": [129340, 127995, 8205, 9792, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: light skin tone"
+            },
+            {
+              "sequence": [129340, 127996, 8205, 9792, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium-light skin tone"
+            },
+            {
+              "sequence": [129340, 127997, 8205, 9792, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium skin tone"
+            },
+            {
+              "sequence": [129340, 127998, 8205, 9792, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium-dark skin tone"
+            },
+            {
+              "sequence": [129340, 127999, 8205, 9792, 65039],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: dark skin tone"
+            },
+            {
+              "sequence": [129489, 127995, 8205, 129775, 8205, 129489, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: light skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [129489, 127995, 8205, 129775, 8205, 129489, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: light skin tone, medium skin tone"
+            },
+            {
+              "sequence": [129489, 127995, 8205, 129775, 8205, 129489, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: light skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [129489, 127995, 8205, 129775, 8205, 129489, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: light skin tone, dark skin tone"
+            },
+            {
+              "sequence": [129489, 127996, 8205, 129775, 8205, 129489, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium-light skin tone, light skin tone"
+            },
+            {
+              "sequence": [129489, 127996, 8205, 129775, 8205, 129489, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium-light skin tone, medium skin tone"
+            },
+            {
+              "sequence": [129489, 127996, 8205, 129775, 8205, 129489, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium-light skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [129489, 127996, 8205, 129775, 8205, 129489, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium-light skin tone, dark skin tone"
+            },
+            {
+              "sequence": [129489, 127997, 8205, 129775, 8205, 129489, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium skin tone, light skin tone"
+            },
+            {
+              "sequence": [129489, 127997, 8205, 129775, 8205, 129489, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [129489, 127997, 8205, 129775, 8205, 129489, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [129489, 127997, 8205, 129775, 8205, 129489, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium skin tone, dark skin tone"
+            },
+            {
+              "sequence": [129489, 127998, 8205, 129775, 8205, 129489, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium-dark skin tone, light skin tone"
+            },
+            {
+              "sequence": [129489, 127998, 8205, 129775, 8205, 129489, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium-dark skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [129489, 127998, 8205, 129775, 8205, 129489, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium-dark skin tone, medium skin tone"
+            },
+            {
+              "sequence": [129489, 127998, 8205, 129775, 8205, 129489, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: medium-dark skin tone, dark skin tone"
+            },
+            {
+              "sequence": [129489, 127999, 8205, 129775, 8205, 129489, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: dark skin tone, light skin tone"
+            },
+            {
+              "sequence": [129489, 127999, 8205, 129775, 8205, 129489, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: dark skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [129489, 127999, 8205, 129775, 8205, 129489, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: dark skin tone, medium skin tone"
+            },
+            {
+              "sequence": [129489, 127999, 8205, 129775, 8205, 129489, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "people wrestling: dark skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128104, 127995, 8205, 129775, 8205, 128104, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: light skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128104, 127995, 8205, 129775, 8205, 128104, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: light skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128104, 127995, 8205, 129775, 8205, 128104, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: light skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128104, 127995, 8205, 129775, 8205, 128104, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: light skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128104, 127996, 8205, 129775, 8205, 128104, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium-light skin tone, light skin tone"
+            },
+            {
+              "sequence": [128104, 127996, 8205, 129775, 8205, 128104, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium-light skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128104, 127996, 8205, 129775, 8205, 128104, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium-light skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128104, 127996, 8205, 129775, 8205, 128104, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium-light skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128104, 127997, 8205, 129775, 8205, 128104, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium skin tone, light skin tone"
+            },
+            {
+              "sequence": [128104, 127997, 8205, 129775, 8205, 128104, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128104, 127997, 8205, 129775, 8205, 128104, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128104, 127997, 8205, 129775, 8205, 128104, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128104, 127998, 8205, 129775, 8205, 128104, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium-dark skin tone, light skin tone"
+            },
+            {
+              "sequence": [128104, 127998, 8205, 129775, 8205, 128104, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium-dark skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128104, 127998, 8205, 129775, 8205, 128104, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium-dark skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128104, 127998, 8205, 129775, 8205, 128104, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: medium-dark skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128104, 127999, 8205, 129775, 8205, 128104, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: dark skin tone, light skin tone"
+            },
+            {
+              "sequence": [128104, 127999, 8205, 129775, 8205, 128104, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: dark skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128104, 127999, 8205, 129775, 8205, 128104, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: dark skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128104, 127999, 8205, 129775, 8205, 128104, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "men wrestling: dark skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128105, 127995, 8205, 129775, 8205, 128105, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: light skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128105, 127995, 8205, 129775, 8205, 128105, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: light skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128105, 127995, 8205, 129775, 8205, 128105, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: light skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128105, 127995, 8205, 129775, 8205, 128105, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: light skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128105, 127996, 8205, 129775, 8205, 128105, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium-light skin tone, light skin tone"
+            },
+            {
+              "sequence": [128105, 127996, 8205, 129775, 8205, 128105, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium-light skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128105, 127996, 8205, 129775, 8205, 128105, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium-light skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128105, 127996, 8205, 129775, 8205, 128105, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium-light skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128105, 127997, 8205, 129775, 8205, 128105, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium skin tone, light skin tone"
+            },
+            {
+              "sequence": [128105, 127997, 8205, 129775, 8205, 128105, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128105, 127997, 8205, 129775, 8205, 128105, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium skin tone, medium-dark skin tone"
+            },
+            {
+              "sequence": [128105, 127997, 8205, 129775, 8205, 128105, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128105, 127998, 8205, 129775, 8205, 128105, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium-dark skin tone, light skin tone"
+            },
+            {
+              "sequence": [128105, 127998, 8205, 129775, 8205, 128105, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium-dark skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128105, 127998, 8205, 129775, 8205, 128105, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium-dark skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128105, 127998, 8205, 129775, 8205, 128105, 127999],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: medium-dark skin tone, dark skin tone"
+            },
+            {
+              "sequence": [128105, 127999, 8205, 129775, 8205, 128105, 127995],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: dark skin tone, light skin tone"
+            },
+            {
+              "sequence": [128105, 127999, 8205, 129775, 8205, 128105, 127996],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: dark skin tone, medium-light skin tone"
+            },
+            {
+              "sequence": [128105, 127999, 8205, 129775, 8205, 128105, 127997],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: dark skin tone, medium skin tone"
+            },
+            {
+              "sequence": [128105, 127999, 8205, 129775, 8205, 128105, 127998],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "women wrestling: dark skin tone, medium-dark skin tone"
             },
             {
               "sequence": [129341],
@@ -14626,6 +15664,12 @@
               "version": "E0.6",
               "versionNum": 0.6,
               "desc": "footprints"
+            },
+            {
+              "sequence": [129734],
+              "version": "E16.0",
+              "versionNum": 16,
+              "desc": "fingerprint"
             }
           ]
         }
@@ -15258,6 +16302,12 @@
               "desc": "dolphin"
             },
             {
+              "sequence": [129741],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "orca"
+            },
+            {
               "sequence": [129453],
               "version": "E13.0",
               "versionNum": 13,
@@ -15310,6 +16360,36 @@
               "version": "E15.0",
               "versionNum": 15,
               "desc": "jellyfish"
+            },
+            {
+              "sequence": [129408],
+              "version": "E1.0",
+              "versionNum": 1,
+              "desc": "crab"
+            },
+            {
+              "sequence": [129438],
+              "version": "E11.0",
+              "versionNum": 11,
+              "desc": "lobster"
+            },
+            {
+              "sequence": [129424],
+              "version": "E3.0",
+              "versionNum": 3,
+              "desc": "shrimp"
+            },
+            {
+              "sequence": [129425],
+              "version": "E3.0",
+              "versionNum": 3,
+              "desc": "squid"
+            },
+            {
+              "sequence": [129450],
+              "version": "E12.0",
+              "versionNum": 12,
+              "desc": "oyster"
             }
           ]
         },
@@ -15327,6 +16407,12 @@
               "version": "E3.0",
               "versionNum": 3,
               "desc": "butterfly"
+            },
+            {
+              "sequence": [129740],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "monarch butterfly"
             },
             {
               "sequence": [128027],
@@ -15589,6 +16675,12 @@
               "version": "E0.6",
               "versionNum": 0.6,
               "desc": "mushroom"
+            },
+            {
+              "sequence": [129726],
+              "version": "E16.0",
+              "versionNum": 16,
+              "desc": "leafless tree"
             }
           ]
         }
@@ -15774,6 +16866,12 @@
               "desc": "cucumber"
             },
             {
+              "sequence": [129757],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "pickle"
+            },
+            {
               "sequence": [129388],
               "version": "E11.0",
               "versionNum": 11,
@@ -15832,6 +16930,12 @@
               "version": "E15.1",
               "versionNum": 15.1,
               "desc": "brown mushroom"
+            },
+            {
+              "sequence": [129756],
+              "version": "E16.0",
+              "versionNum": 16,
+              "desc": "root vegetable"
             }
           ]
         },
@@ -16148,41 +17252,6 @@
               "version": "E5.0",
               "versionNum": 5,
               "desc": "takeout box"
-            }
-          ]
-        },
-        {
-          "id": "food-marine",
-          "codes": [
-            {
-              "sequence": [129408],
-              "version": "E1.0",
-              "versionNum": 1,
-              "desc": "crab"
-            },
-            {
-              "sequence": [129438],
-              "version": "E11.0",
-              "versionNum": 11,
-              "desc": "lobster"
-            },
-            {
-              "sequence": [129424],
-              "version": "E3.0",
-              "versionNum": 3,
-              "desc": "shrimp"
-            },
-            {
-              "sequence": [129425],
-              "version": "E3.0",
-              "versionNum": 3,
-              "desc": "squid"
-            },
-            {
-              "sequence": [129450],
-              "version": "E12.0",
-              "versionNum": 12,
-              "desc": "oyster"
             }
           ]
         },
@@ -16513,6 +17582,12 @@
               "version": "E0.7",
               "versionNum": 0.7,
               "desc": "mountain"
+            },
+            {
+              "sequence": [128728],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "landslide"
             },
             {
               "sequence": [127755],
@@ -17176,6 +18251,12 @@
           "id": "transport-water",
           "codes": [
             {
+              "sequence": [128729],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "lighthouse"
+            },
+            {
               "sequence": [9875],
               "version": "E0.6",
               "versionNum": 0.6,
@@ -17788,6 +18869,12 @@
               "version": "E1.0",
               "versionNum": 1,
               "desc": "comet"
+            },
+            {
+              "sequence": [129675],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "meteor"
             },
             {
               "sequence": [128293],
@@ -18739,6 +19826,18 @@
               "desc": "saxophone"
             },
             {
+              "sequence": [127930],
+              "version": "E0.6",
+              "versionNum": 0.6,
+              "desc": "trumpet"
+            },
+            {
+              "sequence": [129674],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "trombone"
+            },
+            {
               "sequence": [129687],
               "version": "E13.0",
               "versionNum": 13,
@@ -18755,12 +19854,6 @@
               "version": "E0.6",
               "versionNum": 0.6,
               "desc": "musical keyboard"
-            },
-            {
-              "sequence": [127930],
-              "version": "E0.6",
-              "versionNum": 0.6,
-              "desc": "trumpet"
             },
             {
               "sequence": [127931],
@@ -18797,6 +19890,12 @@
               "version": "E15.0",
               "versionNum": 15,
               "desc": "flute"
+            },
+            {
+              "sequence": [129673],
+              "version": "E16.0",
+              "versionNum": 16,
+              "desc": "harp"
             }
           ]
         },
@@ -19142,16 +20241,22 @@
           "id": "money",
           "codes": [
             {
+              "sequence": [129689],
+              "version": "E13.0",
+              "versionNum": 13,
+              "desc": "coin"
+            },
+            {
               "sequence": [128176],
               "version": "E0.6",
               "versionNum": 0.6,
               "desc": "money bag"
             },
             {
-              "sequence": [129689],
-              "version": "E13.0",
-              "versionNum": 13,
-              "desc": "coin"
+              "sequence": [129678],
+              "version": "E17.0",
+              "versionNum": 17,
+              "desc": "treasure chest"
             },
             {
               "sequence": [128180],
@@ -19330,6 +20435,12 @@
               "version": "E0.6",
               "versionNum": 0.6,
               "desc": "memo"
+            },
+            {
+              "sequence": [129676],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "eraser"
             }
           ]
         },
@@ -19521,6 +20632,12 @@
           "id": "tool",
           "codes": [
             {
+              "sequence": [129677],
+              "version": "E18.0",
+              "versionNum": 18,
+              "desc": "net with handle"
+            },
+            {
               "sequence": [128296],
               "version": "E0.6",
               "versionNum": 0.6,
@@ -19675,6 +20792,12 @@
               "version": "E13.0",
               "versionNum": 13,
               "desc": "ladder"
+            },
+            {
+              "sequence": [129679],
+              "version": "E16.0",
+              "versionNum": 16,
+              "desc": "shovel"
             }
           ]
         },
@@ -20841,6 +21964,12 @@
               "version": "E0.6",
               "versionNum": 0.6,
               "desc": "trade mark"
+            },
+            {
+              "sequence": [129759],
+              "version": "E16.0",
+              "versionNum": 16,
+              "desc": "splatter"
             }
           ]
         },
